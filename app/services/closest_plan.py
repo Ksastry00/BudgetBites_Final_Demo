@@ -1,4 +1,5 @@
 """Return the closest catalog-backed plan without relaxing food exclusions or integrity."""
+import copy
 import math
 import time
 from dataclasses import replace
@@ -56,8 +57,9 @@ def assess(raw, ctx, available=None):
     # Keep day-specific goal, outside-meal knowledge and cooking-time notices.
     warnings += v.check_goal(plan, ctx)+v.check_schedule(plan, ctx)+v.check_cooking_deadlines(plan, ctx)
     days = [dict(day=day, calories=row['calories'], protein=round(row['protein'],1),
-                 calorie_difference=round(row['calories']-ctx.calorie_target) if ctx.calorie_target else None,
-                 protein_shortfall=round(max(0,target-row['protein']),1) if target else None)
+                 full_day_known=len(ctx.slots_for(day))==3,
+                 calorie_difference=round(row['calories']-ctx.calorie_target) if ctx.calorie_target and len(ctx.slots_for(day))==3 else None,
+                 protein_shortfall=round(max(0,target-row['protein']),1) if target and len(ctx.slots_for(day))==3 else None)
             for day,row in sorted(daily.items())]
     from app.services.meal_variety import available_recipes,describe,objective
     available=available if available is not None else available_recipes(ctx)
@@ -87,8 +89,23 @@ def select_plan(llm, ctx):
         ctx.generation_trace.append(dict(attempt=len(ctx.generation_trace)+1,source=source,
             seconds=round(time.perf_counter()-started,3),hard_errors=hard,soft_warnings=warnings))
         if hard: failures.extend(hard);return
-        plan=diversify(plan,ctx,available,assess)
-        plan,hard,warnings,report=assess(plan,ctx,available)
+        # A fully assessed candidate is useful even if optional repair fails.
+        # Never lose it to an optimizer error or an unsafe/worse replacement.
+        original=(copy.deepcopy(plan),list(warnings),copy.deepcopy(report))
+        repair_failed=False
+        try:
+            repaired=diversify(plan,ctx,available,assess)
+            checked,repair_errors,repair_warnings,repair_report=assess(repaired,ctx,available)
+            if not repair_errors and repair_report['score']<=report['score']:
+                plan,warnings,report=checked,repair_warnings,repair_report
+            else:repair_failed=True
+        except Exception:
+            repair_failed=True
+        if repair_failed:
+            plan,warnings,report=original
+            warnings=list(warnings)+['Variety improvement could not be applied; the verified original candidate was retained.']
+            report=dict(report,repair_failed=True)
+        ctx.generation_trace[-1]['soft_warnings']=list(warnings)
         key=(report['score'], max(0,ctx.budget*.5-report['shopping'])/max(ctx.budget,1),-report['unique_recipes'])
         candidates.append((key,plan,warnings,report,source))
     try:

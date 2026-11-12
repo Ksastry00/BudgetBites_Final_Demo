@@ -38,3 +38,10 @@ def render(request: Request, name: str, user: Optional[User] = None, status_code
     ctx["local_fallback_plan"]=closest.get("source")=="catalog_fallback" and closest.get("requested_engine") not in {"fake",None}
     ctx.update(user=user, request=request, csrf_token=request.session.get("csrf_token", ""), offline_mode=not (settings.openai_api_key.strip() or settings.anthropic_api_key.strip()))
     return templates.TemplateResponse(request, name, ctx, status_code=status_code)
+
+
+def clear_planning_errors(request):
+    """Only the latest completed planning action should supply a failure banner."""
+    request.session.pop('flash_error',None)
+    request.session.pop('planning_error',None)
+    request.session.pop('flash_info',None)

@@ -27,3 +27,26 @@ def signature(db,user_id):
     lifestyle={k:prefs[k] for k in ('equipment','cooking_skill','external_slots','cooking_windows','meal_times','price_offers') if k in prefs}
     pantry=[dict(name=p.name,quantity=p.quantity,unit=p.unit) for p in db.scalars(select(PantryItem).where(PantryItem.user_id==user_id).order_by(PantryItem.name,PantryItem.unit))]
     return hashlib.sha256(json.dumps([values,days,lifestyle,pantry],sort_keys=True,default=str).encode()).hexdigest()
+
+
+def changed_since_plan(db,user_id,plan,profile):
+    if not plan:return False
+    saved=plan.settings or {}
+    if saved.get('preferences_signature'):
+        return signature(db,user_id)!=saved['preferences_signature']
+    if plan.budget!=profile.budget:return True
+    # Legacy plans lack signatures; compare the input fields they did retain.
+    current=dict(goal=profile.goal,protein_target=profile.protein_target,calorie_target=profile.calorie_target,
+                 restrictions=profile.restrictions or [],prep_style=profile.prep_style or 'auto',
+                 prep_days=profile.prep_days or [],prep_minutes=profile.prep_minutes or 120)
+    for key,value in current.items():
+        default=[] if key in {'restrictions','prep_days'} else 'none' if key=='goal' else None
+        previous=saved.get(key,default)
+        if key in {'restrictions','prep_days'}:
+            if set(previous or [])!=set(value):return True
+        elif key in saved or key in {'goal','protein_target','calorie_target'}:
+            if previous!=value:return True
+    prefs=get_preferences(db,user_id)
+    for key in ('equipment','cooking_skill','external_slots','cooking_windows','meal_times','price_offers'):
+        if key in prefs and saved.get(key)!=prefs[key]:return True
+    return False

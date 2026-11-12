@@ -60,9 +60,8 @@ def home(request: Request, user=Depends(current_user_optional), db: Session = De
     error = request.session.pop("flash_error", None)
     info = request.session.pop("flash_info", None)
     welcome = request.session.pop("welcome", False)
-    from app.services.preferences import signature
-    stored=(plan.settings or {}).get("preferences_signature") if plan else None
-    changed=bool(plan and (signature(db,user.id)!=stored if stored else (plan.budget!=profile.budget or (plan.settings or {}).get("goal","none")!=profile.goal or (plan.settings or {}).get("protein_target")!=profile.protein_target or (plan.settings or {}).get("calorie_target")!=profile.calorie_target)))
+    from app.services.preferences import changed_since_plan
+    changed=changed_since_plan(db,user.id,plan,profile)
     ctx = dict(preferences_changed=changed,profile=profile, plan=plan, archived=archived, error=error, info=info, welcome=welcome, weekdays=WEEKDAYS)
     if not (plan and plan.status == "ok"):
         return render(request, "home.html", user, **ctx)

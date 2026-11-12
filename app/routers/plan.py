@@ -3,7 +3,7 @@ from fastapi.responses import RedirectResponse
 from sqlalchemy.orm import Session
 
 from app.db import get_db
-from app.deps import current_user, render
+from app.deps import current_user, render, clear_planning_errors
 from app.models import Meal, Plan, User
 from app.services import planner, inventory
 from app.services.locking import lock_user
@@ -19,8 +19,10 @@ def generate_plan(request: Request, start_mode: str = Form("keep"), user: User =
         if start_mode not in {"keep","today","next_week"}:
             raise HTTPException(422,"Invalid plan start")
         planner.generate(db, user, llm, start_mode=start_mode)
+        clear_planning_errors(request)
     except planner.PlanFailed as e:
         db.rollback()
+        clear_planning_errors(request)
         if getattr(e,"redirect_to_preferences",False):
             request.session["planning_error"]={"message":e.message,"details":e.errors}
             return RedirectResponse("/survey",303)
@@ -32,8 +34,10 @@ def generate_plan(request: Request, start_mode: str = Form("keep"), user: User =
 def next_week(request: Request, user: User = Depends(current_user), db: Session = Depends(get_db), llm=Depends(get_llm)):
     try:
         planner.generate(db, user, llm, new_week=True)
+        clear_planning_errors(request)
     except planner.PlanFailed as e:
         db.rollback()
+        clear_planning_errors(request)
         if getattr(e,"redirect_to_preferences",False):
             request.session["planning_error"]={"message":e.message,"details":e.errors}
             return RedirectResponse("/survey",303)
@@ -70,8 +74,10 @@ def toggle_day(weekday: int, request: Request, user: User = Depends(current_user
     currently = any(d["weekday"] == weekday and d.get("skipped") for d in plan.days)
     try:
         planner.set_day_skipped(db, plan, weekday, not currently)
+        clear_planning_errors(request)
     except planner.PlanFailed as e:
         db.rollback()
+        clear_planning_errors(request)
         if getattr(e,"redirect_to_preferences",False):
             request.session["planning_error"]={"message":e.message,"details":e.errors}
             return RedirectResponse("/survey",303)
@@ -97,8 +103,10 @@ def swap(meal_id: int, request: Request, user: User = Depends(current_user), db:
     meal = owned_meal(db, user, meal_id)
     try:
         planner.swap_meal(db, user, llm, meal)
+        clear_planning_errors(request)
     except planner.PlanFailed as e:
         db.rollback()
+        clear_planning_errors(request)
         if getattr(e,"redirect_to_preferences",False):
             request.session["planning_error"]={"message":e.message,"details":e.errors}
             return RedirectResponse("/survey",303)

@@ -8,7 +8,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.db import get_db
-from app.deps import current_user, render
+from app.deps import current_user, render, clear_planning_errors
 from app.services.llm import get_llm
 from app.services.preferences import get_preferences,save_preferences
 from app.services.locking import lock_user
@@ -314,8 +314,10 @@ async def survey_submit(request: Request, user: User = Depends(current_user), db
         request.session["preferences_saved"] = True
         try:
             await run_in_threadpool(planner.generate, db, user, llm, start_mode="keep")
+            clear_planning_errors(request)
         except planner.PlanFailed as exc:
             db.rollback()
+            clear_planning_errors(request)
             if getattr(exc,"redirect_to_preferences",False):
                 request.session["planning_error"]={"message":exc.message,"details":exc.errors}
                 return RedirectResponse("/survey",303)
