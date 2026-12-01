@@ -73,7 +73,7 @@ def objective(plan,ctx,shopping,available):
     total=shopping if ctx.checkout_budget else sum(m['cost'] for m in plan['meals'])
     return (8*max(0,total-ctx.budget)/max(ctx.budget,1)
             +sum(nutritional_distance(row,ctx) for row in days)/max(len(days),1)
-            +describe(plan,ctx,available)['penalty'])
+            +2.0*describe(plan,ctx,available)['penalty'])
 
 
 def nutrition_protected(candidate,current,ctx):
