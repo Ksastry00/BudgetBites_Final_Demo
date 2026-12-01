@@ -5,6 +5,7 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.sessions import SessionMiddleware
 
+from app.routers import local_food
 from app.config import settings
 from app.web_security import CSRFProtection
 from app.db import init_db
@@ -32,6 +33,7 @@ def create_app() -> FastAPI:
     async def _login_required(request, exc):
         return RedirectResponse("/login", 303)
 
+    app.include_router(local_food.router)
     app.include_router(auth.router)
     app.include_router(recovery.router)
     app.include_router(lifestyle.router)

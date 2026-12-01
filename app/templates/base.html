@@ -27,6 +27,7 @@
     <nav class="mainnav" aria-label="Main">
       <a href="/" class="{{ 'on' if path == '/' or path.startswith('/meals') }}">{{ icon('calendar') }}<span>Plan</span></a>
       <a href="/grocery" class="{{ 'on' if path.startswith('/grocery') }}">{{ icon('cart') }}<span>Grocery</span></a>
+      <a href="/local-food" class="{{ 'on' if path.startswith('/local-food') }}"><span>Local harvest</span></a>
       <a href="/checkin" class="{{ 'on' if path.startswith('/checkin') }}">{{ icon('check-circle') }}<span>Check-in</span></a>
       <a href="/survey" class="{{ 'on' if path.startswith('/survey') }}">{{ icon('sliders') }}<span>Preferences</span></a>
     </nav>

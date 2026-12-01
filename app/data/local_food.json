@@ -1,0 +1,62 @@
+{
+  "sources": [
+    {
+      "id": "morven",
+      "name": "Morven Kitchen Garden",
+      "url": "https://morven.virginia.edu/mkg-csa",
+      "description": "Explore seasonal CSA produce and current enrollment directly with Morven."
+    },
+    {
+      "id": "city-market",
+      "name": "Charlottesville City Market",
+      "url": "https://www.charlottesville.gov/619/Charlottesville-Farmers-Markets",
+      "description": "Find local growers and confirm seasonal availability with individual vendors."
+    },
+    {
+      "id": "ix",
+      "name": "Farmers Market at Ix",
+      "url": "https://marketcentral.org/farmers-market-at-ix",
+      "description": "Explore producers and arrange purchases directly with participating vendors."
+    }
+  ],
+  "offers": [
+    {
+      "id": "greens",
+      "name": "Leafy greens",
+      "ingredients": [
+        "kale",
+        "spinach",
+        "arugula",
+        "mixed greens"
+      ],
+      "source_id": "morven",
+      "unit": "bunch",
+      "description": "Seasonal greens for bowls, scrambles, and soups."
+    },
+    {
+      "id": "roots",
+      "name": "Root vegetables",
+      "ingredients": [
+        "carrots",
+        "beets",
+        "radishes",
+        "sweet potato"
+      ],
+      "source_id": "city-market",
+      "unit": "bag",
+      "description": "Roast once and use in several different meals."
+    },
+    {
+      "id": "squash",
+      "name": "Seasonal squash",
+      "ingredients": [
+        "butternut squash",
+        "zucchini"
+      ],
+      "source_id": "ix",
+      "unit": "each",
+      "description": "Availability depends on season and individual grower."
+    }
+  ],
+  "note": "Discovery examples only: these are not confirmed inventory, quotations, or partnership agreements."
+}
