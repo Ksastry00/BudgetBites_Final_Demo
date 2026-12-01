@@ -83,7 +83,9 @@ def meal_texts(meal: dict) -> List[str]:
 
 def meal_violations(meal: dict, restrictions: Iterable[str], excluded: Iterable[str] = ()) -> List[str]:
     """Human-readable violations for one meal dict (empty list = fine)."""
-    out = []
+    from app.services.ingredient_tags import violations as tagged_violations
+    restrictions = list(restrictions)
+    out = tagged_violations(meal, restrictions)
     for key in list(restrictions) + list(excluded):
         for text in meal_texts(meal):
             hits = term_hits(text, key)

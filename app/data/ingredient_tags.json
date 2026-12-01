@@ -1,0 +1,298 @@
+{
+  "note": "Conservative recipe-level screening, not manufacturer certification. Compound foods vary; tagged for potential contents. Oats require verified gluten-free sourcing for gluten-free use. Empty tags mean reviewed recipe identity, not cross-contact clearance.",
+  "ingredients": {
+    "almonds": [
+      "tree_nut"
+    ],
+    "arugula": [],
+    "asparagus": [],
+    "avocado": [],
+    "banana": [],
+    "beef sirloin": [
+      "meat"
+    ],
+    "beets": [],
+    "bell pepper": [],
+    "black beans": [],
+    "blackberries": [],
+    "blueberries": [],
+    "broccoli": [],
+    "brown rice": [],
+    "brussels sprouts": [],
+    "bulgur": [
+      "gluten"
+    ],
+    "butter": [
+      "milk"
+    ],
+    "butternut squash": [],
+    "canned chickpeas": [],
+    "canned tomatoes": [],
+    "canned tuna": [
+      "fish"
+    ],
+    "carrots": [],
+    "cashews": [
+      "tree_nut"
+    ],
+    "cauliflower": [],
+    "celery": [],
+    "cheddar cheese": [
+      "milk"
+    ],
+    "chia seeds": [],
+    "chicken breast": [
+      "meat"
+    ],
+    "chicken sausage": [
+      "meat"
+    ],
+    "chicken thighs": [
+      "meat"
+    ],
+    "chili powder": [],
+    "coconut milk": [],
+    "cod fillet": [
+      "fish"
+    ],
+    "corn flakes": [
+      "gluten"
+    ],
+    "cottage cheese": [
+      "milk"
+    ],
+    "couscous": [
+      "gluten"
+    ],
+    "cremini mushrooms": [],
+    "cucumber": [],
+    "curry powder": [],
+    "diced tomatoes": [],
+    "dry lentils": [],
+    "edamame": [
+      "soy"
+    ],
+    "eggplant": [],
+    "eggs": [
+      "egg"
+    ],
+    "feta cheese": [
+      "milk"
+    ],
+    "firm tofu": [
+      "soy"
+    ],
+    "flaxseed": [],
+    "flour tortilla": [
+      "gluten"
+    ],
+    "frozen corn": [],
+    "frozen peas": [],
+    "garlic": [],
+    "ginger": [],
+    "goat cheese": [
+      "milk"
+    ],
+    "granola": [
+      "gluten"
+    ],
+    "grapes": [],
+    "greek yogurt": [
+      "milk"
+    ],
+    "green beans": [],
+    "ground turkey": [
+      "meat"
+    ],
+    "honey": [
+      "honey"
+    ],
+    "hummus": [
+      "sesame"
+    ],
+    "kale": [],
+    "kidney beans": [],
+    "kiwi": [],
+    "lemon": [],
+    "lettuce": [],
+    "mackerel": [
+      "fish"
+    ],
+    "mango": [],
+    "maple syrup": [],
+    "marinara sauce": [],
+    "mayonnaise": [
+      "egg"
+    ],
+    "milk": [
+      "milk"
+    ],
+    "millet": [],
+    "mixed greens": [],
+    "mozzarella cheese": [
+      "milk"
+    ],
+    "olive oil": [],
+    "onion": [],
+    "orange": [],
+    "parmesan cheese": [
+      "milk"
+    ],
+    "peaches": [],
+    "peanut butter": [
+      "peanut"
+    ],
+    "pear": [],
+    "pearl barley": [
+      "gluten"
+    ],
+    "pineapple": [],
+    "pistachios": [
+      "tree_nut"
+    ],
+    "pork tenderloin": [
+      "meat",
+      "pork"
+    ],
+    "potatoes": [],
+    "pumpkin seeds": [],
+    "quinoa": [],
+    "radishes": [],
+    "raspberries": [],
+    "red cabbage": [],
+    "rice": [],
+    "ricotta cheese": [
+      "milk"
+    ],
+    "rolled oats": [
+      "gluten"
+    ],
+    "salmon fillet": [
+      "fish"
+    ],
+    "salsa": [],
+    "sesame seeds": [
+      "sesame"
+    ],
+    "shrimp": [
+      "shellfish"
+    ],
+    "sockeye salmon": [
+      "fish"
+    ],
+    "soy milk": [
+      "soy"
+    ],
+    "soy protein powder": [
+      "soy"
+    ],
+    "soy sauce": [
+      "gluten",
+      "soy"
+    ],
+    "spaghetti": [
+      "gluten"
+    ],
+    "spinach": [],
+    "strawberries": [],
+    "strawberry jam": [],
+    "sunflower seeds": [],
+    "sweet potato": [],
+    "tahini": [
+      "sesame"
+    ],
+    "tempeh": [
+      "soy"
+    ],
+    "tomato": [],
+    "turkey slices": [
+      "meat"
+    ],
+    "turmeric": [],
+    "vegetable broth": [],
+    "walnuts": [
+      "tree_nut"
+    ],
+    "white beans": [],
+    "whole wheat bread": [
+      "gluten"
+    ],
+    "wild rice": [],
+    "zucchini": [],
+    "pesto": [
+      "tree_nut",
+      "milk"
+    ],
+    "basil pesto": [
+      "tree_nut",
+      "milk"
+    ],
+    "marzipan": [
+      "tree_nut"
+    ],
+    "nutella": [
+      "tree_nut",
+      "milk"
+    ],
+    "praline": [
+      "tree_nut"
+    ],
+    "panko": [
+      "gluten"
+    ],
+    "ricotta": [
+      "milk"
+    ],
+    "buttermilk": [
+      "milk"
+    ],
+    "cr\u00e8me fra\u00eeche": [
+      "milk"
+    ],
+    "caesar dressing": [
+      "egg",
+      "fish",
+      "milk"
+    ],
+    "chorizo": [
+      "meat",
+      "pork"
+    ],
+    "hamburger": [
+      "meat"
+    ],
+    "worcestershire sauce": [
+      "fish"
+    ],
+    "ceviche": [
+      "fish"
+    ],
+    "lard": [
+      "meat",
+      "pork"
+    ],
+    "pepperoni": [
+      "meat",
+      "pork"
+    ],
+    "prosciutto": [
+      "meat",
+      "pork"
+    ],
+    "pine nuts": [
+      "tree_nut"
+    ],
+    "almond milk": [
+      "tree_nut"
+    ],
+    "almond butter": [
+      "tree_nut"
+    ],
+    "chicken broth": [
+      "meat"
+    ],
+    "water": [],
+    "salt": [],
+    "black pepper": []
+  }
+}

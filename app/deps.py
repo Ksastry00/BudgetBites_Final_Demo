@@ -33,6 +33,8 @@ def current_user(user: Optional[User] = Depends(current_user_optional)) -> User:
 
 
 def render(request: Request, name: str, user: Optional[User] = None, status_code: int = 200, **ctx):
+    from app.services.ingredient_tags import ingredient_record
+    ctx["ingredient_tag_record"] = ingredient_record
     plan=ctx.get("plan")
     closest=(plan.settings or {}).get("closest",{}) if plan else {}
     ctx["local_fallback_plan"]=closest.get("source")=="catalog_fallback" and closest.get("requested_engine") not in {"fake",None}
