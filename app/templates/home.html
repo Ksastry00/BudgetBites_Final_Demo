@@ -4,13 +4,10 @@
 {% block body_class %}app-wide{% endblock %}
 {% block main_class %}page cal-page{% endblock %}
 {% block content %}
-{% if info %}<div class="alert info" role="status">{{ icon('check-circle') }}<span>{{ info }}</span></div>{% endif %}
-{% if error %}<div class="alert error" role="alert">{{ icon('alert') }}<div><div>{{ error.message }}</div>
-  {% if error.conflicts %}<ul>{% for c in error.conflicts %}<li>{{ c }}</li>{% endfor %}</ul>{% endif %}
-  <a href="/survey">Edit your survey</a></div></div>{% endif %}
-
-{% if preferences_changed and not archived %}<div class="alert info" role="status" data-testid="preferences-changed"><div><strong>This calendar uses your previous preferences.</strong> Your saved options have changed. <a href="/survey">Save & generate a new plan from Preferences</a> to apply them.</div></div>{% endif %}
-{% if plan and not archived and not preferences_changed and plan.settings.get('closest') and plan.warnings %}{% set closest=plan.settings.closest %}<div class="alert info" role="status" data-testid="closest-plan"><div><strong>New plan generated from your latest options — review the differences.</strong><ul><li>Estimated shopping: ${{ '%.2f' % closest.shopping }} against ${{ '%.2f' % closest.budget }} budget{% if closest.over_budget %} — ${{ '%.2f' % closest.over_budget }} over{% endif %}.</li>{% if closest.calorie_target %}<li>Planned calories: {{ closest.average_calories }} kcal/day average; goal {{ closest.calorie_target }}.</li>{% endif %}{% if closest.protein_target %}<li>Planned protein: {{ closest.average_protein }}g/day average; goal {{ closest.protein_target }}g.</li>{% endif %}</ul><details><summary>See all differences and daily checks</summary><p>Closest found in this bounded search; an optimal plan is not guaranteed.</p><ul>{% for warning in plan.warnings %}<li>{{ warning }}</li>{% endfor %}</ul></details><a href="/survey">Adjust preferences</a></div></div>{% endif %}
+{% if info %}<div class="notice notice-success" role="status">{{ icon('check-circle',20) }}<div><strong>Update saved</strong>{% if info|length > 140 %}<details class="notice-details"><summary>View update</summary><p>{{ info }}</p></details>{% else %}<p>{{ info }}</p>{% endif %}</div></div>{% endif %}
+{% if error %}<div class="notice notice-danger" role="alert">{{ icon('alert',20) }}<div><strong>{{ 'New plan could not be generated' if plan and plan.status=='ok' else 'Plan generation needs attention' }}</strong><p>{{ 'Your previous plan is still available.' if plan and plan.status=='ok' else 'Review your preferences and try again.' }}</p><details class="notice-details"><summary>What happened?</summary><p>{{ error.message }}</p>{% if error.conflicts %}<ul>{% for c in error.conflicts %}<li>{{ c }}</li>{% endfor %}</ul>{% endif %}</details></div><a class="btn sm line" href="/survey">Review preferences</a></div>{% endif %}
+{% if preferences_changed and not archived %}<div class="notice notice-info" role="status" data-testid="preferences-changed">{{ icon('sliders',20) }}<div><strong>This calendar uses your previous preferences.</strong><p>Generate a new week to apply your saved changes.</p></div><a class="btn sm line" href="/survey">Save &amp; generate</a></div>{% endif %}
+{% if plan and not archived and not preferences_changed and plan.settings.get('closest') and plan.warnings %}{% set closest=plan.settings.closest %}<div class="notice notice-warning" role="status" data-testid="closest-plan">{{ icon('alert',20) }}<div><strong>Plan ready · review the differences</strong><div class="notice-metrics"><span>Shopping <b>${{ '%.2f' % closest.shopping }}</b> / ${{ '%.2f' % closest.budget }}{% if closest.over_budget %} · ${{ '%.2f' % closest.over_budget }} over{% endif %}</span>{% if closest.calorie_target %}<span>Calories <b>{{ closest.average_calories }}</b> / {{ closest.calorie_target }} daily</span>{% endif %}{% if closest.protein_target %}<span>Protein <b>{{ closest.average_protein }}g</b> / {{ closest.protein_target }}g daily</span>{% endif %}</div><p class="muted tiny">Estimated results from the latest options. Not all goals were met.</p></div><a class="btn sm line" href="#plan-checks">Review checks</a></div>{% endif %}
 {% if archived %}<div class="alert info">Archived plan. <a href="/">Return to the current plan</a></div>{% endif %}
 {% if not plan or plan.status != 'ok' %}
 <section class="empty card reveal">
@@ -89,43 +86,24 @@
     </div>
   </section>
 
-  <aside class="cal-side">
-    <section class="card side-card" id="plan-checks" data-testid="plan-checks">
-      <h2>Plan checks</h2>
-      <p class="muted tiny">Checks use your saved rules and estimated prices. Review food labels for allergies and confirm any unmet goals.</p>
-      <ul class="plain">{% for check in verification.checks %}<li><strong>{{ check.label }}:</strong> {{ check.status }}{% if check.details %}<ul>{% for detail in check.details %}<li>{{ detail }}</li>{% endfor %}</ul>{% endif %}</li>{% endfor %}</ul>
+  <aside class="cal-side" aria-label="Plan summary and notices">
+    <section class="card side-card status-card" id="plan-checks" data-testid="plan-checks">
+      {% set counts=namespace(review=0,passed=0) %}{% for check in verification.checks %}{% if check.status=='Needs review' or check.status=='Not recorded' %}{% set counts.review=counts.review+1 %}{% elif check.status=='Passed' %}{% set counts.passed=counts.passed+1 %}{% endif %}{% endfor %}
+      <div class="summary-heading"><h2>Plan checks</h2><span class="status-badge {{ 'status-review' if verification.needs_review else 'status-pass' }}">{{ 'Review' if verification.needs_review else 'Checked' }}</span></div>
+      <p class="summary-caption">{{ counts.passed }} passed{% if counts.review %} · {{ counts.review }} need attention{% endif %}</p>
+      <div class="check-list">{% for check in verification.checks %}{% set needs=check.status=='Needs review' or check.status=='Not recorded' %}{% if check.details %}<details data-check-label="{{ check.label }}" data-check-status="{{ check.status }}" class="check-item {{ 'check-review' if needs }}" {% if check.label=='Diet and kitchen rules' and needs %}open{% endif %}><summary><span class="check-symbol" aria-hidden="true">{{ '!' if needs else '✓' }}</span><span class="check-name">{{ check.label }}</span><span class="check-status">{{ check.status }}</span></summary><ul class="check-details">{% for detail in check.details %}<li>{{ detail }}</li>{% endfor %}</ul></details>{% else %}<div data-check-label="{{ check.label }}" data-check-status="{{ check.status }}" class="check-item"><span class="check-symbol {{ 'symbol-neutral' if check.status in ['Not requested','Not recorded'] }}" aria-hidden="true">{{ '—' if check.status=='Not requested' else '?' if check.status=='Not recorded' else '✓' }}</span><span class="check-name">{{ check.label }}</span><span class="check-status">{{ check.status }}</span></div>{% endif %}{% endfor %}</div>
+      <p class="summary-caption">Check product labels for allergies.</p><details class="support-details"><summary>About these checks</summary><p>Checks use saved rules and estimated prices. Confirm product labels and cross-contact with the supplier. “Passed” is not an allergy safety certification. Closest plans come from a bounded search; an optimal result is not guaranteed.</p></details>
     </section>
-    <section class="card side-card reveal" style="--i:1">
-      <div class="sc-head"><span>{{ icon('dollar', 16) }} Weekly budget</span><strong>${{ '%.2f' % stats.checkout }} <small class="muted">of ${{ '%.2f' % plan.budget }}</small></strong></div>
-      <div class="meter" role="progressbar" aria-valuenow="{{ stats.pct }}" aria-valuemin="0" aria-valuemax="100"><span style="width:{{ stats.pct }}%"></span></div>
-      <p class="muted tiny" style="margin:8px 0 0">{{ 'Estimated whole-package shopping total' if stats.checkout_known else 'Legacy portion estimate; shopping total not recorded' }} · <span class="{% if stats.checkout <= plan.budget %}ok{% else %}error{% endif %}">${{ '%.2f' % ((plan.budget - stats.checkout)|abs) }} {{ 'below budget' if stats.checkout <= plan.budget else 'over budget' }}</span></p>
-      <p class="muted tiny">Portions used in meals: ${{ '%.2f' % plan.total_cost }}. Pantry stock and package leftovers explain the difference. <a href="/prices">Price sources</a></p>{% if plan.settings.get("quality") %}<p class="muted tiny">{{ plan.settings.quality.recipes }} different recipes · {{ plan.settings.quality.ingredients }} ingredients. Budget is a ceiling; variety and nutrition guide the choices.</p>{% endif %}<div class="statgrid">
-        <div><b>{{ '{:,}'.format(stats.calories) }}</b><span>cal / day</span></div>
-        <div><b>{{ stats.protein }}g</b><span>protein / day</span></div>
-        <div><b>{{ stats.cooked }}/{{ stats.total }}</b><span>meals cooked</span></div>
-      </div>
-      {% if sharing %}<p class="muted tiny" style="margin:10px 0 0">{{ icon('leaf', 13) }} {{ sharing.shared|length }} ingredients are reused across meals this week, so you buy less and waste less.</p>{% endif %}
+    <section class="card side-card budget-card">
+      <div class="summary-heading"><h2>Weekly budget</h2><a href="/prices" class="summary-link">Prices</a></div>
+      <div class="budget-total"><strong>${{ '%.2f' % stats.checkout }}</strong><span>/ ${{ '%.2f' % plan.budget }}</span></div>
+      <div class="meter {{ 'meter-over' if stats.checkout>plan.budget }}" role="progressbar" aria-label="Estimated budget used" aria-valuenow="{{ stats.pct }}" aria-valuemin="0" aria-valuemax="100" aria-valuetext="${{ '%.2f' % stats.checkout }} of ${{ '%.2f' % plan.budget }}"><span style="width:{{ stats.pct }}%"></span></div>
+      <p class="budget-delta {{ 'is-over' if stats.checkout>plan.budget else 'is-under' }}">${{ '%.2f' % ((plan.budget-stats.checkout)|abs) }} {{ 'over budget' if stats.checkout>plan.budget else 'below budget' }}</p>
+      <div class="statgrid"><div><b>{{ '{:,}'.format(stats.calories) }}</b><span>kcal / day</span></div><div><b>{{ stats.protein }}g</b><span>protein / day</span></div><div><b>{{ stats.cooked }}/{{ stats.total }}</b><span>cooked</span></div></div>
+      <p class="summary-caption">Daily nutrition covers planned meals only.</p><details class="support-details"><summary>Estimate &amp; ingredient details</summary><p>{{ 'Whole-package shopping estimate.' if stats.checkout_known else 'Legacy portion estimate; shopping total not recorded.' }} Portions used: ${{ '%.2f' % plan.total_cost }}. Pantry and package leftovers affect checkout costs.</p>{% if plan.settings.get('quality') %}<p>{{ plan.settings.quality.recipes }} recipes · {{ plan.settings.quality.ingredients }} ingredients.</p>{% endif %}{% if sharing %}<p>{{ sharing.shared|length }} ingredients are shared across recipes.</p>{% endif %}<a href="/prices">Review price sources</a></details>
     </section>
-
-    {% if plan.warnings %}
-    <section class="card side-card warn reveal" style="--i:2" data-testid="plan-warnings" role="note">
-      <div class="sc-head"><span>{{ icon('alert', 16) }} <strong>Heads up</strong></span></div>
-      <ul class="plain">{% for w in plan.warnings %}<li>{{ w }}</li>{% endfor %}</ul>
-    </section>
-    {% endif %}
-
-    <section class="card side-card reveal" style="--i:3" data-testid="cook-plan">
-      <div class="sc-head"><span>{{ icon('chef', 16) }} <strong>Cooking plan</strong></span></div>
-      <p class="muted tiny" style="margin:0 0 8px">Cook bigger batches when you have time, then just reheat. Reheating doesn't count as cooking.</p>
-      {% for d in cook_plan %}
-      <div class="cookday"><div class="cd-h"><b>{{ d.label }}</b><span class="chip">{{ d.minutes }} min</span></div>
-        <ul class="plain">{% for x in d.sessions %}
-          <li><span>{{ x.name }}{% if x.servings > 1 %} <b>×{{ x.servings }}</b>{% endif %} <span class="muted">({{ x.minutes }} min)</span></span>
-            <small class="muted">→ {% for e in x.eats %}{{ short[e.day] }} {{ e.slot }}{% if e.frozen %} ❄{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</small></li>
-        {% endfor %}</ul></div>
-      {% else %}<p class="muted">Nothing to cook this week: every meal is no-cook.</p>{% endfor %}
-      <small class="muted">❄ = freeze after cooking and thaw the night before.</small>
-    </section>
+    {% if plan.warnings %}<section class="card side-card warning-card" data-testid="plan-warnings" role="note"><details><summary class="summary-heading"><span>{{ icon('alert',16) }} <strong>Heads up</strong><small class="summary-caption">{{ plan.warnings|unique|list|length }} planning note{{ 's' if plan.warnings|unique|list|length != 1 }}</small></span><span class="status-badge status-review">View</span></summary><ul class="notice-list">{% for w in plan.warnings|unique %}<li>{{ w }}</li>{% endfor %}</ul><a class="btn sm line" href="/survey">Adjust preferences</a></details></section>{% endif %}
+    <section class="card side-card" data-testid="cook-plan"><div class="summary-heading"><h2>Cooking plan</h2><span class="summary-caption">{{ cook_plan|length }} prep day{{ 's' if cook_plan|length != 1 }}</span></div><p class="summary-caption">Open a day for recipes and portions.</p>{% for d in cook_plan %}<details class="prep-day"><summary><strong>{{ d.label }}</strong><span>{{ d.minutes }} min <small>· {{ d.sessions|length }} recipes</small></span></summary><ul class="plain">{% for x in d.sessions %}<li><b>{{ x.name }}{% if x.servings>1 %} ×{{ x.servings }}{% endif %}</b><span class="summary-caption">{{ x.minutes }} min · {% for e in x.eats %}{{ short[e.day] }} {{ e.slot }}{% if e.frozen %} ❄{% endif %}{{ ', ' if not loop.last }}{% endfor %}</span></li>{% endfor %}</ul></details>{% else %}<p class="summary-caption">No cooking needed this week.</p>{% endfor %}<details class="support-details"><summary>Storage &amp; reheating</summary><p>Reheating is separate from cooking time. ❄ means freeze after cooking and thaw before use.</p></details></section>
   </aside>
 </div>
 
