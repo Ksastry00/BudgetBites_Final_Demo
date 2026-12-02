@@ -149,3 +149,22 @@ class PasswordReset(Base):
     user_id: Mapped[int] = mapped_column(ForeignKey('users.id'), index=True)
     expires_at: Mapped[float]
     used: Mapped[bool] = mapped_column(default=False)
+
+
+class HarvestCoordinator(Base):
+    __tablename__ = 'harvest_coordinator'
+    id: Mapped[int] = mapped_column(primary_key=True)
+
+
+class HarvestOrder(Base):
+    __tablename__ = 'harvest_orders'
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey('users.id'), index=True)
+    reference: Mapped[str] = mapped_column(String(40), unique=True)
+    checkout_key: Mapped[str] = mapped_column(String(64), unique=True)
+    collection_date: Mapped[str] = mapped_column(String(10), index=True)
+    pickup: Mapped[str] = mapped_column(String(32))
+    status: Mapped[str] = mapped_column(String(20), default='reserved')
+    items: Mapped[list] = mapped_column(JSON)
+    total_cents: Mapped[int]
+    created_at: Mapped[dt.datetime] = mapped_column(default=lambda: dt.datetime.now(dt.timezone.utc))

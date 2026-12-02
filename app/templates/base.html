@@ -53,6 +53,7 @@
 </header>
 {% endblock %}
 <main class="{% block main_class %}page{% endblock %}">
+  {% if path.startswith('/local-food') %}<div class="demo-label" role="note"><b>PROTOTYPE SANDBOX</b> Sample catalog and collection sites. Orders and pickup status are saved in this app; no payments or supplier dispatch. Morven and market links are informational.</div>{% endif %}
   {% block content %}{% endblock %}
 </main>
 {% block footer %}{% endblock %}
