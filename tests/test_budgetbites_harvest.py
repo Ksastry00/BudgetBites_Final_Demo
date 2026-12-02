@@ -36,7 +36,7 @@ def test_demo_reservation_is_idempotent_private_and_does_not_buy(client):
     signup(client)
     for _ in range(2):
         response=client.post('/local-food/reserve',data={'bundle_id':'plant','quantity':'2'})
-        assert response.status_code==200 and 'Demo share selection updated' in response.text
+        assert response.status_code==200 and 'Harvest bag updated' in response.text
         assert '$32.00' in response.text and 'BudgetBites' in response.text
     from app.models import User,PantryItem,Plan
     from app.services.preferences import get_preferences
@@ -87,23 +87,21 @@ def test_new_routes_require_login_and_csrf(client):
     signup(client)
     assert client.post('/local-food/reserve',data={'bundle_id':'plant','quantity':1},headers={'X-CSRF-Token':'bad'}).status_code==403
 
-def test_demo_checkout_rechecks_diet_is_idempotent_and_resets(client):
+def test_checkout_rechecks_diet_and_preserves_order_history(client):
     signup(client)
-    assert client.post('/local-food/confirm-demo',data={'pickup':'grounds'}).status_code==422
+    assert client.post('/local-food/orders',data={'pickup':'grounds'}).status_code==422
     client.post('/local-food/reserve',data={'bundle_id':'protein','quantity':1})
-    assert client.post('/local-food/confirm-demo',data={'pickup':'invalid'}).status_code==422
-    result=client.post('/local-food/confirm-demo',data={'pickup':'grounds'})
-    assert result.status_code==200 and 'Demo flow completed' in result.text
-    from app.services.preferences import get_preferences
-    from app.models import User,PantryItem
+    assert client.post('/local-food/orders',data={'pickup':'invalid'}).status_code==422
+    assert client.post('/local-food/orders',data={'pickup':'grounds'}).status_code==200
+    from app.models import HarvestOrder,PantryItem
     with client.app.state.session_factory() as db:
-        user=db.query(User).first();uid=user.id
-        original=get_preferences(db,uid)['harvest_demo_confirmation']['reference']
+        reference=db.query(HarvestOrder).one().reference
         assert db.query(PantryItem).count()==0
-    client.post('/local-food/confirm-demo',data={'pickup':'market'})
+    client.post('/local-food/orders',data={'pickup':'grounds'})
     with client.app.state.session_factory() as db:
-        assert get_preferences(db,uid)['harvest_demo_confirmation']['reference']==original
+        assert db.query(HarvestOrder).count()==1
+        assert db.query(HarvestOrder).one().reference==reference
     client.post('/survey',data={'budget':'125','restrictions_present':'1','restrictions':'vegan'})
-    assert client.post('/local-food/confirm-demo',data={'pickup':'grounds'}).status_code==422
+    assert client.post('/local-food/orders',data={'pickup':'grounds'}).status_code==422
     client.post('/local-food/reserve',data={'bundle_id':'protein','quantity':0})
-    assert 'Demo flow completed' not in client.get('/local-food/review').text
+    assert reference in client.get('/local-food/review').text
