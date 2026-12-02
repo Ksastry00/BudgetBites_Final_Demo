@@ -121,7 +121,9 @@ def test_provider_payload_uses_local_prices_and_package_context_without_full_rec
     assert 'do not minimize spending' in system
     assert 'Size portions up' not in system
     approved=payload['approved_recipes']
-    oats=next(row for row in approved if row['name']=='Overnight oats with banana')
+    # Catalog growth can change the shortlist. Verify the price override on an
+    # actual selected oat recipe rather than requiring one historical dish.
+    oats=next(row for row in approved if 'rolled oats' in row['ingredients'])
     canonical=next(recipe for recipe in RECIPES if recipe['name']==oats['name'])
     priced=apply_recipe_prices(canonical,ctx.price_offers)
     assert oats['cost']==priced['cost']

@@ -2845,6 +2845,3375 @@
         "Simmer millet; measure after cooking.",
         "Serve topped with goat cheese and pumpkin seeds."
       ]
+    },
+    {
+      "name": "Chicken, kale and roasted squash grain bowl",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 35,
+      "ingredients": [
+        {
+          "name": "chicken breast",
+          "quantity": 6,
+          "unit": "oz",
+          "section": "meat",
+          "cost": 2.2
+        },
+        {
+          "name": "kale",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.83
+        },
+        {
+          "name": "butternut squash",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.7
+        },
+        {
+          "name": "quinoa",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 1.0
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Roast diced squash at 400\u00b0F until tender, about 25 minutes. Cook quinoa according to package directions; recipe quantity is cooked.",
+        "Wilt kale in a little water in a covered pan.",
+        "Cook chicken to 165\u00b0F throughout.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Chicken with warm beet and barley salad",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 40,
+      "ingredients": [
+        {
+          "name": "chicken breast",
+          "quantity": 6,
+          "unit": "oz",
+          "section": "meat",
+          "cost": 2.2
+        },
+        {
+          "name": "beets",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 1.0
+        },
+        {
+          "name": "spinach",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.4
+        },
+        {
+          "name": "pearl barley",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.55
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Cook barley according to package directions; recipe quantity is cooked. Dice beets and simmer until tender, about 25 minutes.",
+        "Wilt spinach and combine with the warm barley and beets.",
+        "Cook chicken to 165\u00b0F throughout.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Chicken, mushroom and carrot skillet",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 35,
+      "ingredients": [
+        {
+          "name": "chicken breast",
+          "quantity": 6,
+          "unit": "oz",
+          "section": "meat",
+          "cost": 2.2
+        },
+        {
+          "name": "cremini mushrooms",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.78
+        },
+        {
+          "name": "carrots",
+          "quantity": 1,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.3
+        },
+        {
+          "name": "brown rice",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.44
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Cook brown rice according to package directions; recipe quantity is cooked.",
+        "Slice carrots and mushrooms; saut\u00e9 in oil until tender, adding a splash of water as needed.",
+        "Cook chicken to 165\u00b0F throughout.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Turkey, kale and roasted squash grain bowl",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 35,
+      "ingredients": [
+        {
+          "name": "ground turkey",
+          "quantity": 6,
+          "unit": "oz",
+          "section": "meat",
+          "cost": 2.88
+        },
+        {
+          "name": "kale",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.83
+        },
+        {
+          "name": "butternut squash",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.7
+        },
+        {
+          "name": "quinoa",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 1.0
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Roast diced squash at 400\u00b0F until tender, about 25 minutes. Cook quinoa according to package directions; recipe quantity is cooked.",
+        "Wilt kale in a little water in a covered pan.",
+        "Brown turkey, breaking it up, until it reaches 165\u00b0F.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Turkey with warm beet and barley salad",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 40,
+      "ingredients": [
+        {
+          "name": "ground turkey",
+          "quantity": 6,
+          "unit": "oz",
+          "section": "meat",
+          "cost": 2.88
+        },
+        {
+          "name": "beets",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 1.0
+        },
+        {
+          "name": "spinach",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.4
+        },
+        {
+          "name": "pearl barley",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.55
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Cook barley according to package directions; recipe quantity is cooked. Dice beets and simmer until tender, about 25 minutes.",
+        "Wilt spinach and combine with the warm barley and beets.",
+        "Brown turkey, breaking it up, until it reaches 165\u00b0F.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Turkey, mushroom and carrot skillet",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 35,
+      "ingredients": [
+        {
+          "name": "ground turkey",
+          "quantity": 6,
+          "unit": "oz",
+          "section": "meat",
+          "cost": 2.88
+        },
+        {
+          "name": "cremini mushrooms",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.78
+        },
+        {
+          "name": "carrots",
+          "quantity": 1,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.3
+        },
+        {
+          "name": "brown rice",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.44
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Cook brown rice according to package directions; recipe quantity is cooked.",
+        "Slice carrots and mushrooms; saut\u00e9 in oil until tender, adding a splash of water as needed.",
+        "Brown turkey, breaking it up, until it reaches 165\u00b0F.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Steak, kale and roasted squash grain bowl",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 35,
+      "ingredients": [
+        {
+          "name": "beef sirloin",
+          "quantity": 5,
+          "unit": "oz",
+          "section": "meat",
+          "cost": 3.5
+        },
+        {
+          "name": "kale",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.83
+        },
+        {
+          "name": "butternut squash",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.7
+        },
+        {
+          "name": "quinoa",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 1.0
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Roast diced squash at 400\u00b0F until tender, about 25 minutes. Cook quinoa according to package directions; recipe quantity is cooked.",
+        "Wilt kale in a little water in a covered pan.",
+        "Sear steak to at least 145\u00b0F and rest 3 minutes before slicing.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Steak with warm beet and barley salad",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 40,
+      "ingredients": [
+        {
+          "name": "beef sirloin",
+          "quantity": 5,
+          "unit": "oz",
+          "section": "meat",
+          "cost": 3.5
+        },
+        {
+          "name": "beets",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 1.0
+        },
+        {
+          "name": "spinach",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.4
+        },
+        {
+          "name": "pearl barley",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.55
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Cook barley according to package directions; recipe quantity is cooked. Dice beets and simmer until tender, about 25 minutes.",
+        "Wilt spinach and combine with the warm barley and beets.",
+        "Sear steak to at least 145\u00b0F and rest 3 minutes before slicing.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Steak, mushroom and carrot skillet",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 35,
+      "ingredients": [
+        {
+          "name": "beef sirloin",
+          "quantity": 5,
+          "unit": "oz",
+          "section": "meat",
+          "cost": 3.5
+        },
+        {
+          "name": "cremini mushrooms",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.78
+        },
+        {
+          "name": "carrots",
+          "quantity": 1,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.3
+        },
+        {
+          "name": "brown rice",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.44
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Cook brown rice according to package directions; recipe quantity is cooked.",
+        "Slice carrots and mushrooms; saut\u00e9 in oil until tender, adding a splash of water as needed.",
+        "Sear steak to at least 145\u00b0F and rest 3 minutes before slicing.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Pork, kale and roasted squash grain bowl",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 35,
+      "ingredients": [
+        {
+          "name": "pork tenderloin",
+          "quantity": 6,
+          "unit": "oz",
+          "section": "meat",
+          "cost": 2.62
+        },
+        {
+          "name": "kale",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.83
+        },
+        {
+          "name": "butternut squash",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.7
+        },
+        {
+          "name": "quinoa",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 1.0
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Roast diced squash at 400\u00b0F until tender, about 25 minutes. Cook quinoa according to package directions; recipe quantity is cooked.",
+        "Wilt kale in a little water in a covered pan.",
+        "Cook pork to 145\u00b0F and rest 3 minutes before slicing.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Pork with warm beet and barley salad",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 40,
+      "ingredients": [
+        {
+          "name": "pork tenderloin",
+          "quantity": 6,
+          "unit": "oz",
+          "section": "meat",
+          "cost": 2.62
+        },
+        {
+          "name": "beets",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 1.0
+        },
+        {
+          "name": "spinach",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.4
+        },
+        {
+          "name": "pearl barley",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.55
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Cook barley according to package directions; recipe quantity is cooked. Dice beets and simmer until tender, about 25 minutes.",
+        "Wilt spinach and combine with the warm barley and beets.",
+        "Cook pork to 145\u00b0F and rest 3 minutes before slicing.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Pork, mushroom and carrot skillet",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 35,
+      "ingredients": [
+        {
+          "name": "pork tenderloin",
+          "quantity": 6,
+          "unit": "oz",
+          "section": "meat",
+          "cost": 2.62
+        },
+        {
+          "name": "cremini mushrooms",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.78
+        },
+        {
+          "name": "carrots",
+          "quantity": 1,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.3
+        },
+        {
+          "name": "brown rice",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.44
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Cook brown rice according to package directions; recipe quantity is cooked.",
+        "Slice carrots and mushrooms; saut\u00e9 in oil until tender, adding a splash of water as needed.",
+        "Cook pork to 145\u00b0F and rest 3 minutes before slicing.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Salmon, kale and roasted squash grain bowl",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 35,
+      "ingredients": [
+        {
+          "name": "salmon fillet",
+          "quantity": 6,
+          "unit": "oz",
+          "section": "seafood",
+          "cost": 4.8
+        },
+        {
+          "name": "kale",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.83
+        },
+        {
+          "name": "butternut squash",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.7
+        },
+        {
+          "name": "quinoa",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 1.0
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Roast diced squash at 400\u00b0F until tender, about 25 minutes. Cook quinoa according to package directions; recipe quantity is cooked.",
+        "Wilt kale in a little water in a covered pan.",
+        "Cook salmon to 145\u00b0F.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Salmon with warm beet and barley salad",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 40,
+      "ingredients": [
+        {
+          "name": "salmon fillet",
+          "quantity": 6,
+          "unit": "oz",
+          "section": "seafood",
+          "cost": 4.8
+        },
+        {
+          "name": "beets",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 1.0
+        },
+        {
+          "name": "spinach",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.4
+        },
+        {
+          "name": "pearl barley",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.55
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Cook barley according to package directions; recipe quantity is cooked. Dice beets and simmer until tender, about 25 minutes.",
+        "Wilt spinach and combine with the warm barley and beets.",
+        "Cook salmon to 145\u00b0F.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Salmon, mushroom and carrot skillet",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 35,
+      "ingredients": [
+        {
+          "name": "salmon fillet",
+          "quantity": 6,
+          "unit": "oz",
+          "section": "seafood",
+          "cost": 4.8
+        },
+        {
+          "name": "cremini mushrooms",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.78
+        },
+        {
+          "name": "carrots",
+          "quantity": 1,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.3
+        },
+        {
+          "name": "brown rice",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.44
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Cook brown rice according to package directions; recipe quantity is cooked.",
+        "Slice carrots and mushrooms; saut\u00e9 in oil until tender, adding a splash of water as needed.",
+        "Cook salmon to 145\u00b0F.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Cod, kale and roasted squash grain bowl",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 35,
+      "ingredients": [
+        {
+          "name": "cod fillet",
+          "quantity": 6,
+          "unit": "oz",
+          "section": "seafood",
+          "cost": 4.12
+        },
+        {
+          "name": "kale",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.83
+        },
+        {
+          "name": "butternut squash",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.7
+        },
+        {
+          "name": "quinoa",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 1.0
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Roast diced squash at 400\u00b0F until tender, about 25 minutes. Cook quinoa according to package directions; recipe quantity is cooked.",
+        "Wilt kale in a little water in a covered pan.",
+        "Cook cod to 145\u00b0F.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Cod with warm beet and barley salad",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 40,
+      "ingredients": [
+        {
+          "name": "cod fillet",
+          "quantity": 6,
+          "unit": "oz",
+          "section": "seafood",
+          "cost": 4.12
+        },
+        {
+          "name": "beets",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 1.0
+        },
+        {
+          "name": "spinach",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.4
+        },
+        {
+          "name": "pearl barley",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.55
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Cook barley according to package directions; recipe quantity is cooked. Dice beets and simmer until tender, about 25 minutes.",
+        "Wilt spinach and combine with the warm barley and beets.",
+        "Cook cod to 145\u00b0F.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Cod, mushroom and carrot skillet",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 35,
+      "ingredients": [
+        {
+          "name": "cod fillet",
+          "quantity": 6,
+          "unit": "oz",
+          "section": "seafood",
+          "cost": 4.12
+        },
+        {
+          "name": "cremini mushrooms",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.78
+        },
+        {
+          "name": "carrots",
+          "quantity": 1,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.3
+        },
+        {
+          "name": "brown rice",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.44
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Cook brown rice according to package directions; recipe quantity is cooked.",
+        "Slice carrots and mushrooms; saut\u00e9 in oil until tender, adding a splash of water as needed.",
+        "Cook cod to 145\u00b0F.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Tuna, kale and roasted squash grain bowl",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 35,
+      "ingredients": [
+        {
+          "name": "canned tuna",
+          "quantity": 1,
+          "unit": "can",
+          "section": "seafood",
+          "cost": 1.1
+        },
+        {
+          "name": "kale",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.83
+        },
+        {
+          "name": "butternut squash",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.7
+        },
+        {
+          "name": "quinoa",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 1.0
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Roast diced squash at 400\u00b0F until tender, about 25 minutes. Cook quinoa according to package directions; recipe quantity is cooked.",
+        "Wilt kale in a little water in a covered pan.",
+        "Drain the canned tuna and warm through.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Tuna with warm beet and barley salad",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 40,
+      "ingredients": [
+        {
+          "name": "canned tuna",
+          "quantity": 1,
+          "unit": "can",
+          "section": "seafood",
+          "cost": 1.1
+        },
+        {
+          "name": "beets",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 1.0
+        },
+        {
+          "name": "spinach",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.4
+        },
+        {
+          "name": "pearl barley",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.55
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Cook barley according to package directions; recipe quantity is cooked. Dice beets and simmer until tender, about 25 minutes.",
+        "Wilt spinach and combine with the warm barley and beets.",
+        "Drain the canned tuna and warm through.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Tuna, mushroom and carrot skillet",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 35,
+      "ingredients": [
+        {
+          "name": "canned tuna",
+          "quantity": 1,
+          "unit": "can",
+          "section": "seafood",
+          "cost": 1.1
+        },
+        {
+          "name": "cremini mushrooms",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.78
+        },
+        {
+          "name": "carrots",
+          "quantity": 1,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.3
+        },
+        {
+          "name": "brown rice",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.44
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Cook brown rice according to package directions; recipe quantity is cooked.",
+        "Slice carrots and mushrooms; saut\u00e9 in oil until tender, adding a splash of water as needed.",
+        "Drain the canned tuna and warm through.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Shrimp, kale and roasted squash grain bowl",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 35,
+      "ingredients": [
+        {
+          "name": "shrimp",
+          "quantity": 6,
+          "unit": "oz",
+          "section": "seafood",
+          "cost": 5.25
+        },
+        {
+          "name": "kale",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.83
+        },
+        {
+          "name": "butternut squash",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.7
+        },
+        {
+          "name": "quinoa",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 1.0
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Roast diced squash at 400\u00b0F until tender, about 25 minutes. Cook quinoa according to package directions; recipe quantity is cooked.",
+        "Wilt kale in a little water in a covered pan.",
+        "Cook shrimp until firm, pearly and opaque throughout.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Shrimp with warm beet and barley salad",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 40,
+      "ingredients": [
+        {
+          "name": "shrimp",
+          "quantity": 6,
+          "unit": "oz",
+          "section": "seafood",
+          "cost": 5.25
+        },
+        {
+          "name": "beets",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 1.0
+        },
+        {
+          "name": "spinach",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.4
+        },
+        {
+          "name": "pearl barley",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.55
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Cook barley according to package directions; recipe quantity is cooked. Dice beets and simmer until tender, about 25 minutes.",
+        "Wilt spinach and combine with the warm barley and beets.",
+        "Cook shrimp until firm, pearly and opaque throughout.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Shrimp, mushroom and carrot skillet",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 35,
+      "ingredients": [
+        {
+          "name": "shrimp",
+          "quantity": 6,
+          "unit": "oz",
+          "section": "seafood",
+          "cost": 5.25
+        },
+        {
+          "name": "cremini mushrooms",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.78
+        },
+        {
+          "name": "carrots",
+          "quantity": 1,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.3
+        },
+        {
+          "name": "brown rice",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.44
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Cook brown rice according to package directions; recipe quantity is cooked.",
+        "Slice carrots and mushrooms; saut\u00e9 in oil until tender, adding a splash of water as needed.",
+        "Cook shrimp until firm, pearly and opaque throughout.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Tofu, kale and roasted squash grain bowl",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 35,
+      "ingredients": [
+        {
+          "name": "firm tofu",
+          "quantity": 1,
+          "unit": "block",
+          "section": "pantry",
+          "cost": 2.0
+        },
+        {
+          "name": "kale",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.83
+        },
+        {
+          "name": "butternut squash",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.7
+        },
+        {
+          "name": "quinoa",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 1.0
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Roast diced squash at 400\u00b0F until tender, about 25 minutes. Cook quinoa according to package directions; recipe quantity is cooked.",
+        "Wilt kale in a little water in a covered pan.",
+        "Drain and cube tofu; pan-sear until browned.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Tofu with warm beet and barley salad",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 40,
+      "ingredients": [
+        {
+          "name": "firm tofu",
+          "quantity": 1,
+          "unit": "block",
+          "section": "pantry",
+          "cost": 2.0
+        },
+        {
+          "name": "beets",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 1.0
+        },
+        {
+          "name": "spinach",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.4
+        },
+        {
+          "name": "pearl barley",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.55
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Cook barley according to package directions; recipe quantity is cooked. Dice beets and simmer until tender, about 25 minutes.",
+        "Wilt spinach and combine with the warm barley and beets.",
+        "Drain and cube tofu; pan-sear until browned.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Tofu, mushroom and carrot skillet",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 35,
+      "ingredients": [
+        {
+          "name": "firm tofu",
+          "quantity": 1,
+          "unit": "block",
+          "section": "pantry",
+          "cost": 2.0
+        },
+        {
+          "name": "cremini mushrooms",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.78
+        },
+        {
+          "name": "carrots",
+          "quantity": 1,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.3
+        },
+        {
+          "name": "brown rice",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.44
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Cook brown rice according to package directions; recipe quantity is cooked.",
+        "Slice carrots and mushrooms; saut\u00e9 in oil until tender, adding a splash of water as needed.",
+        "Drain and cube tofu; pan-sear until browned.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Tempeh, kale and roasted squash grain bowl",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 35,
+      "ingredients": [
+        {
+          "name": "tempeh",
+          "quantity": 5,
+          "unit": "oz",
+          "section": "pantry",
+          "cost": 1.9
+        },
+        {
+          "name": "kale",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.83
+        },
+        {
+          "name": "butternut squash",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.7
+        },
+        {
+          "name": "quinoa",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 1.0
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Roast diced squash at 400\u00b0F until tender, about 25 minutes. Cook quinoa according to package directions; recipe quantity is cooked.",
+        "Wilt kale in a little water in a covered pan.",
+        "Slice tempeh and cook thoroughly according to package instructions.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Tempeh with warm beet and barley salad",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 40,
+      "ingredients": [
+        {
+          "name": "tempeh",
+          "quantity": 5,
+          "unit": "oz",
+          "section": "pantry",
+          "cost": 1.9
+        },
+        {
+          "name": "beets",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 1.0
+        },
+        {
+          "name": "spinach",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.4
+        },
+        {
+          "name": "pearl barley",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.55
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Cook barley according to package directions; recipe quantity is cooked. Dice beets and simmer until tender, about 25 minutes.",
+        "Wilt spinach and combine with the warm barley and beets.",
+        "Slice tempeh and cook thoroughly according to package instructions.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Tempeh, mushroom and carrot skillet",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 35,
+      "ingredients": [
+        {
+          "name": "tempeh",
+          "quantity": 5,
+          "unit": "oz",
+          "section": "pantry",
+          "cost": 1.9
+        },
+        {
+          "name": "cremini mushrooms",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.78
+        },
+        {
+          "name": "carrots",
+          "quantity": 1,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.3
+        },
+        {
+          "name": "brown rice",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.44
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Cook brown rice according to package directions; recipe quantity is cooked.",
+        "Slice carrots and mushrooms; saut\u00e9 in oil until tender, adding a splash of water as needed.",
+        "Slice tempeh and cook thoroughly according to package instructions.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Chickpea, kale and roasted squash grain bowl",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 35,
+      "ingredients": [
+        {
+          "name": "canned chickpeas",
+          "quantity": 1,
+          "unit": "can",
+          "section": "pantry",
+          "cost": 1.1
+        },
+        {
+          "name": "kale",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.83
+        },
+        {
+          "name": "butternut squash",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.7
+        },
+        {
+          "name": "quinoa",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 1.0
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Roast diced squash at 400\u00b0F until tender, about 25 minutes. Cook quinoa according to package directions; recipe quantity is cooked.",
+        "Wilt kale in a little water in a covered pan.",
+        "Drain and rinse chickpeas; warm thoroughly.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Chickpea with warm beet and barley salad",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 40,
+      "ingredients": [
+        {
+          "name": "canned chickpeas",
+          "quantity": 1,
+          "unit": "can",
+          "section": "pantry",
+          "cost": 1.1
+        },
+        {
+          "name": "beets",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 1.0
+        },
+        {
+          "name": "spinach",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.4
+        },
+        {
+          "name": "pearl barley",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.55
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Cook barley according to package directions; recipe quantity is cooked. Dice beets and simmer until tender, about 25 minutes.",
+        "Wilt spinach and combine with the warm barley and beets.",
+        "Drain and rinse chickpeas; warm thoroughly.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Chickpea, mushroom and carrot skillet",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 35,
+      "ingredients": [
+        {
+          "name": "canned chickpeas",
+          "quantity": 1,
+          "unit": "can",
+          "section": "pantry",
+          "cost": 1.1
+        },
+        {
+          "name": "cremini mushrooms",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.78
+        },
+        {
+          "name": "carrots",
+          "quantity": 1,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.3
+        },
+        {
+          "name": "brown rice",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.44
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Cook brown rice according to package directions; recipe quantity is cooked.",
+        "Slice carrots and mushrooms; saut\u00e9 in oil until tender, adding a splash of water as needed.",
+        "Drain and rinse chickpeas; warm thoroughly.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Lentil, kale and roasted squash grain bowl",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 35,
+      "ingredients": [
+        {
+          "name": "dry lentils",
+          "quantity": 0.5,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.5
+        },
+        {
+          "name": "kale",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.83
+        },
+        {
+          "name": "butternut squash",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.7
+        },
+        {
+          "name": "quinoa",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 1.0
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Roast diced squash at 400\u00b0F until tender, about 25 minutes. Cook quinoa according to package directions; recipe quantity is cooked.",
+        "Wilt kale in a little water in a covered pan.",
+        "Simmer lentils in water until tender, about 20\u201325 minutes; drain.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Lentil with warm beet and barley salad",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 40,
+      "ingredients": [
+        {
+          "name": "dry lentils",
+          "quantity": 0.5,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.5
+        },
+        {
+          "name": "beets",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 1.0
+        },
+        {
+          "name": "spinach",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.4
+        },
+        {
+          "name": "pearl barley",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.55
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Cook barley according to package directions; recipe quantity is cooked. Dice beets and simmer until tender, about 25 minutes.",
+        "Wilt spinach and combine with the warm barley and beets.",
+        "Simmer lentils in water until tender, about 20\u201325 minutes; drain.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Lentil, mushroom and carrot skillet",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 35,
+      "ingredients": [
+        {
+          "name": "dry lentils",
+          "quantity": 0.5,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.5
+        },
+        {
+          "name": "cremini mushrooms",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.78
+        },
+        {
+          "name": "carrots",
+          "quantity": 1,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.3
+        },
+        {
+          "name": "brown rice",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.44
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Cook brown rice according to package directions; recipe quantity is cooked.",
+        "Slice carrots and mushrooms; saut\u00e9 in oil until tender, adding a splash of water as needed.",
+        "Simmer lentils in water until tender, about 20\u201325 minutes; drain.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "White bean, kale and roasted squash grain bowl",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 35,
+      "ingredients": [
+        {
+          "name": "white beans",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.56
+        },
+        {
+          "name": "kale",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.83
+        },
+        {
+          "name": "butternut squash",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.7
+        },
+        {
+          "name": "quinoa",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 1.0
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Roast diced squash at 400\u00b0F until tender, about 25 minutes. Cook quinoa according to package directions; recipe quantity is cooked.",
+        "Wilt kale in a little water in a covered pan.",
+        "Warm the cooked white beans thoroughly.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "White bean with warm beet and barley salad",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 40,
+      "ingredients": [
+        {
+          "name": "white beans",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.56
+        },
+        {
+          "name": "beets",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 1.0
+        },
+        {
+          "name": "spinach",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.4
+        },
+        {
+          "name": "pearl barley",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.55
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Cook barley according to package directions; recipe quantity is cooked. Dice beets and simmer until tender, about 25 minutes.",
+        "Wilt spinach and combine with the warm barley and beets.",
+        "Warm the cooked white beans thoroughly.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "White bean, mushroom and carrot skillet",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 35,
+      "ingredients": [
+        {
+          "name": "white beans",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.56
+        },
+        {
+          "name": "cremini mushrooms",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.78
+        },
+        {
+          "name": "carrots",
+          "quantity": 1,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.3
+        },
+        {
+          "name": "brown rice",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.44
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Cook brown rice according to package directions; recipe quantity is cooked.",
+        "Slice carrots and mushrooms; saut\u00e9 in oil until tender, adding a splash of water as needed.",
+        "Warm the cooked white beans thoroughly.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Edamame, kale and roasted squash grain bowl",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 35,
+      "ingredients": [
+        {
+          "name": "edamame",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 1.16
+        },
+        {
+          "name": "kale",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.83
+        },
+        {
+          "name": "butternut squash",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.7
+        },
+        {
+          "name": "quinoa",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 1.0
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Roast diced squash at 400\u00b0F until tender, about 25 minutes. Cook quinoa according to package directions; recipe quantity is cooked.",
+        "Wilt kale in a little water in a covered pan.",
+        "Cook shelled edamame according to package instructions.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Edamame with warm beet and barley salad",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 40,
+      "ingredients": [
+        {
+          "name": "edamame",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 1.16
+        },
+        {
+          "name": "beets",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 1.0
+        },
+        {
+          "name": "spinach",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.4
+        },
+        {
+          "name": "pearl barley",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.55
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Cook barley according to package directions; recipe quantity is cooked. Dice beets and simmer until tender, about 25 minutes.",
+        "Wilt spinach and combine with the warm barley and beets.",
+        "Cook shelled edamame according to package instructions.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Edamame, mushroom and carrot skillet",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 35,
+      "ingredients": [
+        {
+          "name": "edamame",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 1.16
+        },
+        {
+          "name": "cremini mushrooms",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.78
+        },
+        {
+          "name": "carrots",
+          "quantity": 1,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.3
+        },
+        {
+          "name": "brown rice",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.44
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Cook brown rice according to package directions; recipe quantity is cooked.",
+        "Slice carrots and mushrooms; saut\u00e9 in oil until tender, adding a splash of water as needed.",
+        "Cook shelled edamame according to package instructions.",
+        "Combine with olive oil and lemon juice; divide into one meal serving. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Egg and kale breakfast potato skillet",
+      "slots": [
+        "breakfast"
+      ],
+      "cook_minutes": 25,
+      "ingredients": [
+        {
+          "name": "eggs",
+          "quantity": 3,
+          "unit": "each",
+          "section": "dairy",
+          "cost": 0.9
+        },
+        {
+          "name": "kale",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.83
+        },
+        {
+          "name": "potatoes",
+          "quantity": 1,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.35
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        }
+      ],
+      "steps": [
+        "Dice potato and vegetables; saut\u00e9 in oil with a splash of water until tender, about 15\u201320 minutes.",
+        "Add beaten eggs and cook until set and at least 160\u00b0F.",
+        "Serve warm. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Tofu and kale breakfast potato skillet",
+      "slots": [
+        "breakfast"
+      ],
+      "cook_minutes": 25,
+      "ingredients": [
+        {
+          "name": "firm tofu",
+          "quantity": 1,
+          "unit": "block",
+          "section": "pantry",
+          "cost": 2.0
+        },
+        {
+          "name": "kale",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.83
+        },
+        {
+          "name": "potatoes",
+          "quantity": 1,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.35
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        }
+      ],
+      "steps": [
+        "Dice potato and vegetables; saut\u00e9 in oil with a splash of water until tender, about 15\u201320 minutes.",
+        "Add crumbled tofu and heat thoroughly.",
+        "Serve warm. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Egg and cremini mushrooms breakfast potato skillet",
+      "slots": [
+        "breakfast"
+      ],
+      "cook_minutes": 25,
+      "ingredients": [
+        {
+          "name": "eggs",
+          "quantity": 3,
+          "unit": "each",
+          "section": "dairy",
+          "cost": 0.9
+        },
+        {
+          "name": "cremini mushrooms",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.78
+        },
+        {
+          "name": "potatoes",
+          "quantity": 1,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.35
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        }
+      ],
+      "steps": [
+        "Dice potato and vegetables; saut\u00e9 in oil with a splash of water until tender, about 15\u201320 minutes.",
+        "Add beaten eggs and cook until set and at least 160\u00b0F.",
+        "Serve warm. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Tofu and cremini mushrooms breakfast potato skillet",
+      "slots": [
+        "breakfast"
+      ],
+      "cook_minutes": 25,
+      "ingredients": [
+        {
+          "name": "firm tofu",
+          "quantity": 1,
+          "unit": "block",
+          "section": "pantry",
+          "cost": 2.0
+        },
+        {
+          "name": "cremini mushrooms",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.78
+        },
+        {
+          "name": "potatoes",
+          "quantity": 1,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.35
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        }
+      ],
+      "steps": [
+        "Dice potato and vegetables; saut\u00e9 in oil with a splash of water until tender, about 15\u201320 minutes.",
+        "Add crumbled tofu and heat thoroughly.",
+        "Serve warm. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Egg and spinach breakfast potato skillet",
+      "slots": [
+        "breakfast"
+      ],
+      "cook_minutes": 25,
+      "ingredients": [
+        {
+          "name": "eggs",
+          "quantity": 3,
+          "unit": "each",
+          "section": "dairy",
+          "cost": 0.9
+        },
+        {
+          "name": "spinach",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.4
+        },
+        {
+          "name": "potatoes",
+          "quantity": 1,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.35
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        }
+      ],
+      "steps": [
+        "Dice potato and vegetables; saut\u00e9 in oil with a splash of water until tender, about 15\u201320 minutes.",
+        "Add beaten eggs and cook until set and at least 160\u00b0F.",
+        "Serve warm. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Tofu and spinach breakfast potato skillet",
+      "slots": [
+        "breakfast"
+      ],
+      "cook_minutes": 25,
+      "ingredients": [
+        {
+          "name": "firm tofu",
+          "quantity": 1,
+          "unit": "block",
+          "section": "pantry",
+          "cost": 2.0
+        },
+        {
+          "name": "spinach",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.4
+        },
+        {
+          "name": "potatoes",
+          "quantity": 1,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.35
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        }
+      ],
+      "steps": [
+        "Dice potato and vegetables; saut\u00e9 in oil with a splash of water until tender, about 15\u201320 minutes.",
+        "Add crumbled tofu and heat thoroughly.",
+        "Serve warm. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Egg and butternut squash breakfast potato skillet",
+      "slots": [
+        "breakfast"
+      ],
+      "cook_minutes": 25,
+      "ingredients": [
+        {
+          "name": "eggs",
+          "quantity": 3,
+          "unit": "each",
+          "section": "dairy",
+          "cost": 0.9
+        },
+        {
+          "name": "butternut squash",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.7
+        },
+        {
+          "name": "potatoes",
+          "quantity": 1,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.35
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        }
+      ],
+      "steps": [
+        "Dice potato and vegetables; saut\u00e9 in oil with a splash of water until tender, about 15\u201320 minutes.",
+        "Add beaten eggs and cook until set and at least 160\u00b0F.",
+        "Serve warm. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Tofu and butternut squash breakfast potato skillet",
+      "slots": [
+        "breakfast"
+      ],
+      "cook_minutes": 25,
+      "ingredients": [
+        {
+          "name": "firm tofu",
+          "quantity": 1,
+          "unit": "block",
+          "section": "pantry",
+          "cost": 2.0
+        },
+        {
+          "name": "butternut squash",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.7
+        },
+        {
+          "name": "potatoes",
+          "quantity": 1,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.35
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        }
+      ],
+      "steps": [
+        "Dice potato and vegetables; saut\u00e9 in oil with a splash of water until tender, about 15\u201320 minutes.",
+        "Add crumbled tofu and heat thoroughly.",
+        "Serve warm. Refrigerate leftovers promptly."
+      ]
+    },
+    {
+      "name": "Ginger chicken lettuce cups",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 25,
+      "ingredients": [
+        {
+          "name": "chicken breast",
+          "quantity": 6,
+          "unit": "oz",
+          "section": "pantry",
+          "cost": 2.2
+        },
+        {
+          "name": "lettuce",
+          "quantity": 2,
+          "unit": "leaf",
+          "section": "produce",
+          "cost": 0.2
+        },
+        {
+          "name": "carrots",
+          "quantity": 1,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.3
+        },
+        {
+          "name": "rice",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.4
+        },
+        {
+          "name": "ginger",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        },
+        {
+          "name": "soy sauce",
+          "quantity": 1,
+          "unit": "tbsp",
+          "section": "pantry",
+          "cost": 0.1
+        }
+      ],
+      "steps": [
+        "Cook rice; quantity listed is cooked.",
+        "Dice chicken and pan-cook with ginger until chicken reaches 165\u00b0F. Add grated carrots and soy sauce.",
+        "Spoon chicken and rice into washed lettuce leaves."
+      ]
+    },
+    {
+      "name": "Turkey and kidney bean chili",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 30,
+      "ingredients": [
+        {
+          "name": "ground turkey",
+          "quantity": 6,
+          "unit": "oz",
+          "section": "pantry",
+          "cost": 2.88
+        },
+        {
+          "name": "kidney beans",
+          "quantity": 1,
+          "unit": "can",
+          "section": "pantry",
+          "cost": 0.9
+        },
+        {
+          "name": "canned tomatoes",
+          "quantity": 1,
+          "unit": "can",
+          "section": "pantry",
+          "cost": 1.2
+        },
+        {
+          "name": "onion",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.25
+        },
+        {
+          "name": "chili powder",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        }
+      ],
+      "steps": [
+        "Dice onion and soften in a saucepan with water. Add ground turkey and cook to 165\u00b0F.",
+        "Add cooked kidney beans, tomatoes and chili powder. Simmer for 15 minutes, adding water as needed."
+      ]
+    },
+    {
+      "name": "Shrimp and edamame fried rice",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 25,
+      "ingredients": [
+        {
+          "name": "shrimp",
+          "quantity": 5,
+          "unit": "oz",
+          "section": "pantry",
+          "cost": 4.38
+        },
+        {
+          "name": "edamame",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 1.16
+        },
+        {
+          "name": "brown rice",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.44
+        },
+        {
+          "name": "carrots",
+          "quantity": 1,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.3
+        },
+        {
+          "name": "soy sauce",
+          "quantity": 1,
+          "unit": "tbsp",
+          "section": "pantry",
+          "cost": 0.1
+        }
+      ],
+      "steps": [
+        "Cook brown rice and edamame according to package directions; listed rice quantity is cooked.",
+        "Dice carrots and pan-cook with a splash of water until tender. Add shrimp and cook until pearly, firm and opaque.",
+        "Stir in rice, edamame and soy sauce; heat thoroughly."
+      ]
+    },
+    {
+      "name": "Peanut tofu noodle salad",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 25,
+      "ingredients": [
+        {
+          "name": "firm tofu",
+          "quantity": 1,
+          "unit": "block",
+          "section": "pantry",
+          "cost": 2.0
+        },
+        {
+          "name": "spaghetti",
+          "quantity": 0.5,
+          "unit": "oz",
+          "section": "pantry",
+          "cost": 0.07
+        },
+        {
+          "name": "peanut butter",
+          "quantity": 2,
+          "unit": "tbsp",
+          "section": "pantry",
+          "cost": 0.3
+        },
+        {
+          "name": "cucumber",
+          "quantity": 1,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.6
+        },
+        {
+          "name": "carrots",
+          "quantity": 1,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.3
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        }
+      ],
+      "steps": [
+        "Boil pasta according to package directions; drain.",
+        "Pan-sear cubed tofu until golden. Shred carrots and slice cucumber.",
+        "Loosen peanut butter with lemon juice and warm water. Toss with noodles, tofu and vegetables."
+      ]
+    },
+    {
+      "name": "Chickpea and spinach coconut curry",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 25,
+      "ingredients": [
+        {
+          "name": "canned chickpeas",
+          "quantity": 1,
+          "unit": "can",
+          "section": "pantry",
+          "cost": 1.1
+        },
+        {
+          "name": "spinach",
+          "quantity": 2,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 0.8
+        },
+        {
+          "name": "coconut milk",
+          "quantity": 0.5,
+          "unit": "can",
+          "section": "pantry",
+          "cost": 0.9
+        },
+        {
+          "name": "curry powder",
+          "quantity": 1,
+          "unit": "tbsp",
+          "section": "pantry",
+          "cost": 0.15
+        },
+        {
+          "name": "rice",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.4
+        }
+      ],
+      "steps": [
+        "Simmer drained chickpeas with curry powder, coconut milk and a splash of water for 10 minutes.",
+        "Add spinach and wilt. Serve with cooked rice; listed rice quantity is cooked."
+      ]
+    },
+    {
+      "name": "Lentil and kale tomato soup",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 35,
+      "ingredients": [
+        {
+          "name": "dry lentils",
+          "quantity": 0.5,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.5
+        },
+        {
+          "name": "kale",
+          "quantity": 2,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 1.66
+        },
+        {
+          "name": "carrots",
+          "quantity": 1,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.3
+        },
+        {
+          "name": "canned tomatoes",
+          "quantity": 1,
+          "unit": "can",
+          "section": "pantry",
+          "cost": 1.2
+        },
+        {
+          "name": "vegetable broth",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.33
+        }
+      ],
+      "steps": [
+        "Dice carrots. Simmer lentils and carrots in broth with enough extra water to cover for 25 minutes, until lentils are tender.",
+        "Add tomatoes and chopped kale; simmer 5\u201310 minutes."
+      ]
+    },
+    {
+      "name": "Salmon potato cakes with cucumber yogurt",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 35,
+      "ingredients": [
+        {
+          "name": "salmon fillet",
+          "quantity": 6,
+          "unit": "oz",
+          "section": "pantry",
+          "cost": 4.8
+        },
+        {
+          "name": "potatoes",
+          "quantity": 2,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.7
+        },
+        {
+          "name": "greek yogurt",
+          "quantity": 0.5,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.5
+        },
+        {
+          "name": "cucumber",
+          "quantity": 1,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.6
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        }
+      ],
+      "steps": [
+        "Boil diced potatoes until tender and mash. Cook salmon to 145\u00b0F and flake, removing bones.",
+        "Combine salmon and potato; form small patties and pan-sear in oil until crisp and heated through.",
+        "Serve with yogurt and diced cucumber."
+      ]
+    },
+    {
+      "name": "Tuna and white bean lemon salad",
+      "slots": [
+        "lunch"
+      ],
+      "cook_minutes": 10,
+      "ingredients": [
+        {
+          "name": "canned tuna",
+          "quantity": 1,
+          "unit": "can",
+          "section": "pantry",
+          "cost": 1.1
+        },
+        {
+          "name": "white beans",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.56
+        },
+        {
+          "name": "arugula",
+          "quantity": 2,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.85
+        },
+        {
+          "name": "lemon",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.2
+        },
+        {
+          "name": "olive oil",
+          "quantity": 1,
+          "unit": "tsp",
+          "section": "pantry",
+          "cost": 0.1
+        }
+      ],
+      "steps": [
+        "Drain canned tuna. Combine with cooked white beans and washed arugula.",
+        "Dress with olive oil and lemon juice; serve immediately or refrigerate promptly."
+      ]
+    },
+    {
+      "name": "White bean tomato eggs",
+      "slots": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 25,
+      "ingredients": [
+        {
+          "name": "white beans",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.56
+        },
+        {
+          "name": "eggs",
+          "quantity": 3,
+          "unit": "each",
+          "section": "pantry",
+          "cost": 0.9
+        },
+        {
+          "name": "canned tomatoes",
+          "quantity": 1,
+          "unit": "can",
+          "section": "pantry",
+          "cost": 1.2
+        },
+        {
+          "name": "onion",
+          "quantity": 0.5,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.25
+        }
+      ],
+      "steps": [
+        "Dice onion and soften in a skillet with a splash of water. Add tomatoes and cooked white beans; simmer 10 minutes.",
+        "Make wells and add eggs. Cover and cook until whites and yolks are firm and reach 160\u00b0F."
+      ]
+    },
+    {
+      "name": "Tempeh black bean lettuce wraps",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "cook_minutes": 25,
+      "ingredients": [
+        {
+          "name": "tempeh",
+          "quantity": 5,
+          "unit": "oz",
+          "section": "pantry",
+          "cost": 1.9
+        },
+        {
+          "name": "black beans",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 1.0
+        },
+        {
+          "name": "lettuce",
+          "quantity": 2,
+          "unit": "leaf",
+          "section": "produce",
+          "cost": 0.2
+        },
+        {
+          "name": "salsa",
+          "quantity": 2,
+          "unit": "tbsp",
+          "section": "pantry",
+          "cost": 0.2
+        },
+        {
+          "name": "brown rice",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.44
+        }
+      ],
+      "steps": [
+        "Cook tempeh according to package instructions and crumble. Warm cooked black beans.",
+        "Fill washed lettuce leaves with tempeh, beans, cooked rice and salsa; listed rice quantity is cooked."
+      ]
+    },
+    {
+      "name": "Savory cottage cheese seed bowl",
+      "slots": [
+        "breakfast"
+      ],
+      "cook_minutes": 10,
+      "ingredients": [
+        {
+          "name": "cottage cheese",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 1.2
+        },
+        {
+          "name": "cucumber",
+          "quantity": 1,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.6
+        },
+        {
+          "name": "tomato",
+          "quantity": 1,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.5
+        },
+        {
+          "name": "pumpkin seeds",
+          "quantity": 2,
+          "unit": "tbsp",
+          "section": "pantry",
+          "cost": 0.43
+        },
+        {
+          "name": "whole wheat bread",
+          "quantity": 2,
+          "unit": "slice",
+          "section": "pantry",
+          "cost": 0.4
+        }
+      ],
+      "steps": [
+        "Dice cucumber and tomato and spoon over cottage cheese.",
+        "Scatter pumpkin seeds on top. Serve with toasted bread."
+      ]
+    },
+    {
+      "name": "Greek yogurt banana protein oats",
+      "slots": [
+        "breakfast"
+      ],
+      "cook_minutes": 10,
+      "ingredients": [
+        {
+          "name": "greek yogurt",
+          "quantity": 1,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 1.0
+        },
+        {
+          "name": "rolled oats",
+          "quantity": 0.5,
+          "unit": "cup",
+          "section": "pantry",
+          "cost": 0.34
+        },
+        {
+          "name": "banana",
+          "quantity": 1,
+          "unit": "each",
+          "section": "pantry",
+          "cost": 0.3
+        },
+        {
+          "name": "chia seeds",
+          "quantity": 1,
+          "unit": "tbsp",
+          "section": "pantry",
+          "cost": 0.26
+        },
+        {
+          "name": "soy protein powder",
+          "quantity": 1,
+          "unit": "scoop",
+          "section": "pantry",
+          "cost": 1.0
+        }
+      ],
+      "steps": [
+        "Cook oats in water according to package directions and let cool slightly.",
+        "Stir protein powder into yogurt according to its package serving directions. Top oats with yogurt, sliced banana and chia seeds."
+      ]
     }
   ]
 }
