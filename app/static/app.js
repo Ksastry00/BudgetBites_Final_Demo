@@ -1,4 +1,4 @@
-/* PlateJoy front-end: small, dependency-free, progressive enhancement only. */
+/* BudgetBites front-end: small, dependency-free, progressive enhancement only. */
 (function () {
   'use strict';
   document.documentElement.classList.add('js');

@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% from "_icons.html" import icon %}
-{% block title %}Shop with Kroger · PlateJoy{% endblock %}
+{% block title %}Shop with Kroger · BudgetBites{% endblock %}
 {% block content %}
 <div class="kroger-page" data-kroger-shop>
   <a class="kroger-back" href="/grocery">← Back to your grocery list</a>
@@ -15,7 +15,7 @@
     <form method="post" action="/grocery/kroger/acknowledge"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><label><input type="checkbox" name="checked_cart" value="true" required> I checked my Kroger cart and want to allow a new transfer.</label><button class="btn line">Allow a new review</button></form></section>{% endif %}
   {% if last_transfer and not blocked %}<p class="alert info">Last transfer: {{ last_transfer.products }} product(s), {{ last_transfer.packages }} package(s) · {{ last_transfer.state }}. <a href="https://www.kroger.com/cart" target="_blank" rel="noopener noreferrer">Review your Kroger cart</a>.</p>{% endif %}
   {% if not configured %}<section class="card pad-lg"><h2>Let's connect your store</h2><p>Kroger developer credentials must be configured on this installation before shopping. Your grocery list stays available.</p><a class="btn primary" href="/integrations">Connected apps</a></section>
-  {% elif not connected %}<section class="card pad-lg"><h2>Connect your Kroger account</h2><p>Sign in on Kroger to allow product search and cart additions. PlateJoy never receives your Kroger password.</p><form method="post" action="/integrations/kroger/connect"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn primary">Connect Kroger</button></form></section>
+  {% elif not connected %}<section class="card pad-lg"><h2>Connect your Kroger account</h2><p>Sign in on Kroger to allow product search and cart additions. BudgetBites never receives your Kroger password.</p><form method="post" action="/integrations/kroger/connect"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn primary">Connect Kroger</button></form></section>
   {% else %}
   <details class="kroger-store-panel" id="stores" {{ 'open' if not store or locations else '' }}>
     <summary><span class="kroger-store-symbol" aria-hidden="true">{{ icon('cart',22) }}</span><span><small>YOUR STORE</small><strong>{{ store.name if store else 'Find a store near you' }}</strong>{% if store %}<span class="muted">{{ store.address }} · {{ store.modality|title }}</span>{% endif %}</span><span class="kroger-change">{{ 'Change store' if store else 'Choose store' }} <span aria-hidden="true">⌄</span></span></summary>

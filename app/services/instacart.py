@@ -35,7 +35,7 @@ def payload(items):
         if unit in UNITS:
             line['line_item_measurements']=[{'quantity':q,'unit':UNITS[unit]}]
         lines.append(line)
-    return {'title':'PlateJoy weekly groceries','link_type':'shopping_list','expires_in':7,
+    return {'title':'BudgetBites weekly groceries','link_type':'shopping_list','expires_in':7,
             'instructions':['Review product matches, package sizes, dietary labels and current store prices before purchasing.'],
             'line_items':lines}
 

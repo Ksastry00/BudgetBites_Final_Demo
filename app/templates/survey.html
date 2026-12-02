@@ -1,7 +1,8 @@
 {% extends "base.html" %}
 {% from "_icons.html" import icon %}
-{% block title %}{{ "Set up your week" if not profile.onboarded else "Your preferences" }} · PlateJoy{% endblock %}
+{% block title %}{{ "Set up your week" if not profile.onboarded else "Your preferences" }} · BudgetBites{% endblock %}
 {% block content %}
+{% if request.query_params.get("harvest") %}<p class="alert info" role="status">Harvest preferences applied. Choose Save &amp; generate to use these ingredients where they fit your goals. No demo produce has been added to your pantry.</p>{% endif %}
 {% set first = not profile.onboarded %}
 {% set ns = namespace(days_err=false) %}{% for k in errors %}{% if k[:8] == 'minutes_' %}{% set ns.days_err = true %}{% endif %}{% endfor %}
 <div class="planning-page" data-preferences-user="{{ user.id }}" data-preferences-version="{{ preferences_version }}" data-preferences-errors="{{ '1' if errors else '' }}" data-preferences-saved="{{ '1' if saved else '' }}">

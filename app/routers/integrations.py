@@ -26,7 +26,7 @@ MESSAGES = {
     'partial': 'Sync did not finish. Some events may already be saved. Retry to complete it without duplicates.',
     'collision': 'An event ID conflict prevented syncing. No unrelated event was changed.',
     'disconnected': 'Google disconnected and credentials removed. Previously synced events remain in Google Calendar.',
-    'local_disconnect': 'Credentials removed locally. Google could not confirm revocation; remove PlateJoy access in your Google account too.',
+    'local_disconnect': 'Credentials removed locally. Google could not confirm revocation; remove BudgetBites access in your Google account too.',
 }
 
 

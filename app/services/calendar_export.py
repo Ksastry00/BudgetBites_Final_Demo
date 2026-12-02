@@ -44,7 +44,7 @@ def entries(plan):
 
 def export(plan):
     start=plan_week_start(plan);zone=settings.timezone
-    rows=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PlateJoy//Meal planner//EN','CALSCALE:GREGORIAN','X-WR-TIMEZONE:'+escape(zone)]
+    rows=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BudgetBites//Meal planner//EN','CALSCALE:GREGORIAN','X-WR-TIMEZONE:'+escape(zone)]
     stamp=dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     for entry in entries(plan):
         begins=dt.datetime.combine(start+dt.timedelta(days=entry['day']),dt.time())+dt.timedelta(minutes=entry['minute'])

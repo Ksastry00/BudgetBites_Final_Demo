@@ -1,0 +1,141 @@
+{
+  "bundles": [
+    {
+      "id": "harvest",
+      "name": "Winter harvest share",
+      "seller": "Morven-inspired CSA concept",
+      "source_id": "morven",
+      "art": "\ud83e\udd6c",
+      "price": 18,
+      "comparison": 24,
+      "minimum": 12,
+      "seed_members": 9,
+      "capacity": 20,
+      "contents": [
+        {
+          "name": "kale",
+          "quantity": 3,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 2.49
+        },
+        {
+          "name": "carrots",
+          "quantity": 2,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.6
+        },
+        {
+          "name": "butternut squash",
+          "quantity": 3,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 2.09
+        }
+      ],
+      "description": "Greens, roots and squash; enough to anchor several different meals."
+    },
+    {
+      "id": "protein",
+      "name": "Pasture & plate protein share",
+      "seller": "Charlottesville grower collective concept",
+      "source_id": "ix",
+      "art": "\ud83e\udd5a",
+      "price": 22,
+      "comparison": 28,
+      "minimum": 10,
+      "seed_members": 7,
+      "capacity": 18,
+      "contents": [
+        {
+          "name": "eggs",
+          "quantity": 6,
+          "unit": "each",
+          "section": "dairy",
+          "cost": 1.8
+        },
+        {
+          "name": "chicken breast",
+          "quantity": 16,
+          "unit": "oz",
+          "section": "meat",
+          "cost": 5.87
+        }
+      ],
+      "description": "Egg breakfasts and chicken dinners, with your choice of vegetables."
+    },
+    {
+      "id": "plant",
+      "name": "Plant-powered market share",
+      "seller": "Charlottesville grower collective concept",
+      "source_id": "ix",
+      "art": "\ud83c\udf44",
+      "price": 16,
+      "comparison": 20,
+      "minimum": 12,
+      "seed_members": 10,
+      "capacity": 20,
+      "contents": [
+        {
+          "name": "tempeh",
+          "quantity": 8,
+          "unit": "oz",
+          "section": "pantry",
+          "cost": 3.04
+        },
+        {
+          "name": "cremini mushrooms",
+          "quantity": 3,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 2.33
+        },
+        {
+          "name": "kale",
+          "quantity": 2,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 1.66
+        }
+      ],
+      "description": "Tempeh and mushrooms for satisfying meat-free meals."
+    },
+    {
+      "id": "roots",
+      "name": "Roast & reuse vegetable share",
+      "seller": "City Market grower concept",
+      "source_id": "city-market",
+      "art": "\ud83e\udd55",
+      "price": 12,
+      "comparison": 15,
+      "minimum": 16,
+      "seed_members": 12,
+      "capacity": 24,
+      "contents": [
+        {
+          "name": "potatoes",
+          "quantity": 4,
+          "unit": "each",
+          "section": "produce",
+          "cost": 1.4
+        },
+        {
+          "name": "beets",
+          "quantity": 3,
+          "unit": "cup",
+          "section": "produce",
+          "cost": 2.99
+        },
+        {
+          "name": "carrots",
+          "quantity": 2,
+          "unit": "each",
+          "section": "produce",
+          "cost": 0.6
+        }
+      ],
+      "description": "A batch-cooking base for bowls, salads and breakfast skillets."
+    }
+  ]
+}

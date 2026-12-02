@@ -119,7 +119,7 @@ def build_context(db: Session, user: User, llm, seed: int = 0, week_start=None) 
         external_slots=external_slots, earliest_day=earliest_day, earliest_minute=earliest_minute, cooking_windows=dict(lifestyle.get('cooking_windows',{})),
         meal_times=dict(lifestyle.get('meal_times',{})), restrictions=list(profile.restrictions or []),
         excluded=list(interp.get("excluded", [])), goal=profile.goal, calorie_target=profile.calorie_target, protein_target=profile.protein_target,
-        free_text=profile.free_text, pantry=pantry, pinned=pinned, liked=liked, disliked=disliked, avoid=avoid, leftovers=list(checkin.leftovers or []) if checkin else [],
+        free_text=profile.free_text, pantry=pantry, pinned=pinned, liked=liked, disliked=disliked, avoid=avoid, leftovers=sorted(set((list(checkin.leftovers or []) if checkin else []) + lifestyle.get('harvest_ingredients',[]))),
         week_start=week_start.isoformat(), allow_pre_week=(week_start - dt.timedelta(days=1)) > planning_today(),
         prep_style=profile_prep_style, prep_days=list(profile.prep_days or []), prep_minutes=profile.prep_minutes or 120, seed=seed,
     )

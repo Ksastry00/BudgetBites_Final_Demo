@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Connected apps · PlateJoy{% endblock %}
+{% block title %}Connected apps · BudgetBites{% endblock %}
 {% block content %}
 <div class="page-head"><div><h1>Connected apps</h1><p class="muted">Take your plan and grocery list with you.</p></div><a class="btn line" href="/">Back to plan</a></div>
 {% if message %}<div class="alert info" role="status">{{ message }}</div>{% endif %}
@@ -8,7 +8,7 @@
   <ul class="calendar-sync-legend" aria-label="Google Calendar event colors" data-testid="google-color-legend">
     {% for style in calendar_styles %}<li><span class="calendar-sync-dot" style="background-color:{{ style.swatch }}" aria-hidden="true"></span>{{ style.label }}</li>{% endfor %}
   </ul>
-  <p>Send meals, outside meals and scheduled prep blocks to your primary Google Calendar. Click Sync after changing a plan; syncing updates this week's PlateJoy events and removes obsolete ones. Other weeks and your personal events stay in place.</p>
+  <p>Send meals, outside meals and scheduled prep blocks to your primary Google Calendar. Click Sync after changing a plan; syncing updates this week's BudgetBites events and removes obsolete ones. Other weeks and your personal events stay in place.</p>
   <p class="muted">This is a one-way sync. Google edits do not change your plan and can be overwritten on the next sync. Nothing syncs in the background.</p>
   {% if not google_configured %}<p class="alert info">Google Calendar setup is needed on this installation. Follow BETA_INTEGRATIONS.md in the repository. Calendar-file export works without setup.</p>{% endif %}
   {% if google_configured and not google_connected %}

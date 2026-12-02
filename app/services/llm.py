@@ -197,7 +197,7 @@ def _day(ctx: PlanContext, weekday: int):
 
 # ----------------------------------------------------------------------------- real
 
-SYSTEM = """You are the planning engine of PlateJoy, a weekly meal planner for university students.
+SYSTEM = """You are the planning engine of BudgetBites, a weekly meal planner for university students.
 Choose only the approved recipe names for each required slot. Return ONLY JSON:
 {"meals": [{"day": 0-6 (0=Monday), "slot": "breakfast"|"lunch"|"dinner", "name": "approved recipe name"}]}
 The server supplies trusted ingredients, quantities, costs, steps and nutrients.

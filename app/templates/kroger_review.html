@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Review Kroger transfer · PlateJoy{% endblock %}
+{% block title %}Review Kroger transfer · BudgetBites{% endblock %}
 {% block content %}
 <section class="card pad-lg" data-testid="kroger-review"><h1>Review before adding to Kroger</h1>
 <p><strong>{{ draft.store.name }}</strong> · {{ draft.store.address }} · {{ draft.store.modality|title }}</p>
@@ -9,5 +9,5 @@
 <p>Confirm the same store and fulfillment option on Kroger; this transfer does not change your Kroger account's preferred store.</p>
 <p>If the same product was selected for multiple ingredients, its package counts are combined above. Review those counts to avoid buying too much.</p>
 <form method="post" action="/grocery/kroger/cart"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="draft_id" value="{{ draft.id }}"><input type="hidden" name="review_token" value="{{ draft.review_token }}"><label><input type="checkbox" name="confirmed" value="true" required> I reviewed products, package sizes, dietary labels and quantities. Add these quantities to my existing Kroger cart.</label><p><button class="btn primary">Add reviewed products to Kroger cart</button></p></form>
-<a href="/grocery/kroger#products">Back to product choices</a><p class="muted">This adds products to your cart. It does not place an order or mark groceries as purchased in PlateJoy.</p></section>
+<a href="/grocery/kroger#products">Back to product choices</a><p class="muted">This adds products to your cart. It does not place an order or mark groceries as purchased in BudgetBites.</p></section>
 {% endblock %}
