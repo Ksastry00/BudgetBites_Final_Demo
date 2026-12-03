@@ -36,6 +36,9 @@ def render(request: Request, name: str, user: Optional[User] = None, status_code
     from app.services.ingredient_tags import ingredient_record
     ctx["ingredient_tag_record"] = ingredient_record
     plan=ctx.get("plan")
+    if name=="home.html" and plan and plan.status=="ok":
+        from app.services.notice_summary import summarize
+        ctx["nutrition_notice"]=summarize(plan)
     closest=(plan.settings or {}).get("closest",{}) if plan else {}
     ctx["local_fallback_plan"]=closest.get("source")=="catalog_fallback" and closest.get("requested_engine") not in {"fake",None}
     ctx.update(user=user, request=request, csrf_token=request.session.get("csrf_token", ""), offline_mode=not (settings.openai_api_key.strip() or settings.anthropic_api_key.strip()))
