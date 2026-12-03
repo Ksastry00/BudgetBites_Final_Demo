@@ -35,11 +35,8 @@
         }
       ],
       "description": "Greens, roots and squash; enough to anchor several different meals.",
-      "art_x": 0.0,
-      "art_y": 0.0,
-      "art_width": 354.8,
-      "art_height": 443.5,
-      "category": "vegetables"
+      "category": "vegetables",
+      "photo": "vegetables"
     },
     {
       "id": "protein",
@@ -69,11 +66,8 @@
         }
       ],
       "description": "Egg breakfasts and chicken dinners, with your choice of vegetables.",
-      "art_x": 354.8,
-      "art_y": 0.0,
-      "art_width": 354.8,
-      "art_height": 443.5,
-      "category": "protein"
+      "category": "protein",
+      "photo": "chicken"
     },
     {
       "id": "plant",
@@ -110,11 +104,8 @@
         }
       ],
       "description": "Tempeh and mushrooms for satisfying meat-free meals.",
-      "art_x": 709.6,
-      "art_y": 0.0,
-      "art_width": 354.8,
-      "art_height": 443.5,
-      "category": "protein"
+      "category": "protein",
+      "photo": "plants"
     },
     {
       "id": "roots",
@@ -151,11 +142,8 @@
         }
       ],
       "description": "A batch-cooking base for bowls, salads and breakfast skillets.",
-      "art_x": 1064.4,
-      "art_y": 0.0,
-      "art_width": 354.8,
-      "art_height": 443.5,
-      "category": "vegetables"
+      "category": "vegetables",
+      "photo": "roots"
     },
     {
       "id": "eggs",
@@ -178,11 +166,8 @@
         }
       ],
       "description": "A dozen eggs for scrambles, breakfast skillets and quick lunches.",
-      "art_x": 1419.2,
-      "art_y": 0.0,
-      "art_width": 354.8,
-      "art_height": 443.5,
-      "category": "protein"
+      "category": "protein",
+      "photo": "eggs"
     },
     {
       "id": "mushrooms",
@@ -212,11 +197,8 @@
         }
       ],
       "description": "Earthy mushrooms and tender greens for stir-fries, soups and egg dishes.",
-      "art_x": 0.0,
-      "art_y": 443.5,
-      "art_width": 354.8,
-      "art_height": 443.5,
-      "category": "vegetables"
+      "category": "vegetables",
+      "photo": "mushrooms"
     },
     {
       "id": "squash",
@@ -246,11 +228,8 @@
         }
       ],
       "description": "Comforting roots and squash for roasting, curries and grain bowls.",
-      "art_x": 354.8,
-      "art_y": 443.5,
-      "art_width": 354.8,
-      "art_height": 443.5,
-      "category": "vegetables"
+      "category": "vegetables",
+      "photo": "roots"
     },
     {
       "id": "beans",
@@ -287,11 +266,8 @@
         }
       ],
       "description": "A cooked-bean pantry complement paired with seasonal vegetables. Beans are a pantry item, not a fresh harvest claim.",
-      "art_x": 709.6,
-      "art_y": 443.5,
-      "art_width": 354.8,
-      "art_height": 443.5,
-      "category": "protein"
+      "category": "protein",
+      "photo": "vegetables"
     },
     {
       "id": "chicken",
@@ -328,11 +304,8 @@
         }
       ],
       "description": "Lean protein with vegetables for three different suppers.",
-      "art_x": 1064.4,
-      "art_y": 443.5,
-      "art_width": 354.8,
-      "art_height": 443.5,
-      "category": "protein"
+      "category": "protein",
+      "photo": "chicken"
     },
     {
       "id": "tempeh",
@@ -362,11 +335,8 @@
         }
       ],
       "description": "Two protein bases for bowls, noodles and wraps. Edamame is a frozen pantry complement.",
-      "art_x": 1419.2,
-      "art_y": 443.5,
-      "art_width": 354.8,
-      "art_height": 443.5,
-      "category": "protein"
+      "category": "protein",
+      "photo": "plants"
     }
   ]
 }
