@@ -159,7 +159,9 @@ async function confirmClick(button, accept) {
   const countBefore = await page.locator('#remaining').innerText();
   const widthBefore = await page.locator('#gbar').evaluate(e => e.style.width);
   await page.route('**/grocery/toggle', route => route.fulfill({status: 500, body: 'intentional failure'}));
-  await page.locator('ul.grocery input').first().uncheck();
+  // The intentionally failed request can roll the value back before uncheck()
+  // performs its state assertion. Click the visible label, then test rollback.
+  await page.locator('ul.grocery .gitem').first().click();
   await page.locator('#grocery-error').waitFor({state: 'visible'});
   assert.ok(await page.locator('ul.grocery input').first().isChecked());
   assert.equal(await page.locator('#remaining').innerText(), countBefore);
@@ -172,10 +174,12 @@ async function confirmClick(button, accept) {
   await page.getByLabel('Quantity', {exact: true}).fill('2');
   await page.getByLabel('Unit', {exact: true}).fill('cup');
   await page.locator('.pantry-add button').click();
+  await page.waitForFunction(()=>document.querySelector('[data-pantry-status]').textContent.includes('Added rice'));
   assert.match(await page.locator('.pantry').innerText(), /rice/);
   await page.locator('input[name=budget]').fill('25');
   await page.locator('[data-save]').click();
-  assert.match(await page.getByRole('alert').innerText(), /at least \$30/);
+  assert.equal(await page.locator('input[name=budget]').evaluate(input => input.validity.rangeUnderflow), true);
+  assert.ok(new URL(page.url()).pathname === '/survey', 'Invalid budget must not submit preferences');
   await page.locator('input[name=budget]').fill('150');
   await page.locator('[data-save]').click();
   pass('pantry editing and survey validation');
@@ -225,10 +229,16 @@ async function confirmClick(button, accept) {
   await page.goto('/survey');
   await page.locator('[data-goto="3"]').click();
   await page.locator('select[name=cooking_skill]').selectOption('beginner');
-  await page.getByRole('button', {name: 'Save changes', exact: true}).click();
+  await page.getByRole('button', {name: 'Save only', exact: true}).evaluate(button => button.scrollIntoView({block: 'center'}));
+  await page.getByRole('button', {name: 'Save only', exact: true}).click();
+  await page.locator('.alert[data-preferences-saved]').waitFor();
+  await page.waitForFunction(() => !new URL(location.href).searchParams.has('saved'));
   await page.goto('/survey#schedule-windows');
   await page.locator('input[name=windows_0]').fill('07:00-08:00,17:00-19:00');
-  await page.getByRole('button', {name: 'Save changes', exact: true}).click();
+  await page.getByRole('button', {name: 'Save only', exact: true}).evaluate(button => button.scrollIntoView({block: 'center'}));
+  await page.getByRole('button', {name: 'Save only', exact: true}).click();
+  await page.locator('.alert[data-preferences-saved]').waitFor();
+  await page.waitForFunction(() => !new URL(location.href).searchParams.has('saved'));
   await page.goto('/survey#schedule-windows');
   assert.equal(await page.locator('input[name=windows_0]').inputValue(), '07:00-08:00, 17:00-19:00');
   const csrfRejected = await context.request.post('/plan/generate');
