@@ -11,7 +11,7 @@ RESULTS = []
 
 def pytest_addoption(parser):
     group=parser.getgroup('live-platform-integrations')
-    group.addoption('--run-integrations', action='store_true', help='Permit real Google/Instacart/Kroger smoke tests; see BETA_INTEGRATIONS.md')
+    group.addoption('--run-integrations', action='store_true', help='Permit real Google/Instacart/Kroger smoke tests; see STARTUP.md')
     group.addoption('--integration-service', choices=['google','instacart','kroger','all'], default='google')
 
 

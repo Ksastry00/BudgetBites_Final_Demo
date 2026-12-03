@@ -1,0 +1,160 @@
+{
+  "note": "Historical Alpha story mapping. A mapping is not proof that every acceptance criterion currently passes. Original documents remain in Git history.",
+  "stories": [
+    {
+      "story": "[#2 [Survey] Enter weekly grocery budget](https://github.com/ethanKlose/CS4501-Startup-0-elbaum/issues/2)",
+      "implementation_and_tests": "survey budget validation; test_survey.py",
+      "manual_cases": "M01-01 through M01-04"
+    },
+    {
+      "story": "[#3 [Survey] Mark busy days and cooking time per day](https://github.com/ethanKlose/CS4501-Startup-0-elbaum/issues/3)",
+      "implementation_and_tests": "parse_minutes/day settings; test_story_survey_acceptance.py",
+      "manual_cases": "M01-01 through M01-04"
+    },
+    {
+      "story": "[#4 [Survey] Select dietary restrictions and allergies](https://github.com/ethanKlose/CS4501-Startup-0-elbaum/issues/4)",
+      "implementation_and_tests": "restriction enum validation; test_story_survey_acceptance.py",
+      "manual_cases": "M01-01 through M01-04"
+    },
+    {
+      "story": "[#5 [Survey] Set nutrition or fitness goal](https://github.com/ethanKlose/CS4501-Startup-0-elbaum/issues/5)",
+      "implementation_and_tests": "goal input/readback and validation; test_survey.py/test_generation_matrix.py",
+      "manual_cases": "M01-01 through M01-04"
+    },
+    {
+      "story": "[#6 [Survey] Free-text preferences](https://github.com/ethanKlose/CS4501-Startup-0-elbaum/issues/6)",
+      "implementation_and_tests": "preference_text/diet parsing; test_preference_safety.py/test_story_survey_acceptance.py",
+      "manual_cases": "M01-01 through M01-04"
+    },
+    {
+      "story": "[#7 [Survey] List pantry items](https://github.com/ethanKlose/CS4501-Startup-0-elbaum/issues/7)",
+      "implementation_and_tests": "bounded pantry input/deductions; test_story_plan_limits.py/test_inventory.py",
+      "manual_cases": "M02-01 through M02-04"
+    },
+    {
+      "story": "[#8 [Survey] Short initial survey](https://github.com/ethanKlose/CS4501-Startup-0-elbaum/issues/8)",
+      "implementation_and_tests": "optional wizard steps; test_survey.py/e2e/smoke.cjs; human 3-minute timing pending",
+      "manual_cases": "M02-01 through M02-04"
+    },
+    {
+      "story": "[#9 [Survey] Edit survey answers later](https://github.com/ethanKlose/CS4501-Startup-0-elbaum/issues/9)",
+      "implementation_and_tests": "saved-answer editing; test_survey.py",
+      "manual_cases": "M02-01 through M02-04"
+    },
+    {
+      "story": "[#10 [Plan] Generate a full week of meals](https://github.com/ethanKlose/CS4501-Startup-0-elbaum/issues/10)",
+      "implementation_and_tests": "bounded plan schema and 21-slot coverage; test_plan.py/test_story_plan_limits.py",
+      "manual_cases": "M02-01 through M02-04"
+    },
+    {
+      "story": "[#11 [Plan] Verify plan against budget before display](https://github.com/ethanKlose/CS4501-Startup-0-elbaum/issues/11)",
+      "implementation_and_tests": "whole-package and pantry-aware budget validation; test_budget_feasibility.py/test_pricing.py",
+      "manual_cases": "M02-01 through M02-04"
+    },
+    {
+      "story": "[#12 [Plan] Verify plan against restrictions and free-text requests](https://github.com/ethanKlose/CS4501-Startup-0-elbaum/issues/12)",
+      "implementation_and_tests": "diet validator/readback; test_diet_regressions.py/test_preference_safety.py",
+      "manual_cases": "M03-01 through M03-04"
+    },
+    {
+      "story": "[#13 [Plan] Share ingredients across meals](https://github.com/ethanKlose/CS4501-Startup-0-elbaum/issues/13)",
+      "implementation_and_tests": "ingredient reuse scoring and normalized sharing statistics; test_plan.py/test_grocery.py",
+      "manual_cases": "M03-01 through M03-04"
+    },
+    {
+      "story": "[#14 [Plan] Show cost per meal and weekly total](https://github.com/ethanKlose/CS4501-Startup-0-elbaum/issues/14)",
+      "implementation_and_tests": "portion versus package estimates; test_pricing.py/test_story_verification_acceptance.py",
+      "manual_cases": "M03-01 through M03-04"
+    },
+    {
+      "story": "[#15 [Plan] Clear message when constraints can't be met](https://github.com/ethanKlose/CS4501-Startup-0-elbaum/issues/15)",
+      "implementation_and_tests": "required-slot conflict explanations; test_conflicts.py/test_story_verification_acceptance.py",
+      "manual_cases": "M03-01 through M03-04"
+    },
+    {
+      "story": "[#16 [Calendar] Weekly calendar view of meals](https://github.com/ethanKlose/CS4501-Startup-0-elbaum/issues/16)",
+      "implementation_and_tests": "weekly responsive calendar; test_calendar.py/e2e/audit-regressions.cjs",
+      "manual_cases": "M03-01 through M03-04"
+    },
+    {
+      "story": "[#17 [Calendar] Schedule prep blocks on less busy days](https://github.com/ethanKlose/CS4501-Startup-0-elbaum/issues/17)",
+      "implementation_and_tests": "bounded/strict cooking windows and deadlines; test_windows.py/test_late_cooking.py",
+      "manual_cases": "M04-01 through M04-04"
+    },
+    {
+      "story": "[#18 [Calendar] Open a meal to see recipe details](https://github.com/ethanKlose/CS4501-Startup-0-elbaum/issues/18)",
+      "implementation_and_tests": "recipe detail and dialog; test_calendar.py/e2e/smoke.cjs",
+      "manual_cases": "M04-01 through M04-04"
+    },
+    {
+      "story": "[#19 [Day controls] Mark a day as changed](https://github.com/ethanKlose/CS4501-Startup-0-elbaum/issues/19)",
+      "implementation_and_tests": "skip/restore and inventory updates; test_day_controls.py",
+      "manual_cases": "M04-01 through M04-04"
+    },
+    {
+      "story": "[#20 [Day controls] Pin meals to keep on regenerate](https://github.com/ethanKlose/CS4501-Startup-0-elbaum/issues/20)",
+      "implementation_and_tests": "exact pins and closed-history protection; test_reverify.py/test_story_calendar_controls.py",
+      "manual_cases": "M04-01 through M04-04"
+    },
+    {
+      "story": "[#21 [Day controls] Regenerate week with one click](https://github.com/ethanKlose/CS4501-Startup-0-elbaum/issues/21)",
+      "implementation_and_tests": "regeneration with saved answers; test_reverify.py/test_day_controls.py",
+      "manual_cases": "M04-01 through M04-04"
+    },
+    {
+      "story": "[#22 [Day controls] Re-verify regenerated plans](https://github.com/ethanKlose/CS4501-Startup-0-elbaum/issues/22)",
+      "implementation_and_tests": "whole-week re-verification; test_reverify.py/test_story_grocery_acceptance.py",
+      "manual_cases": "M05-01 through M05-04"
+    },
+    {
+      "story": "[#23 [Day controls] Swap a single meal](https://github.com/ethanKlose/CS4501-Startup-0-elbaum/issues/23)",
+      "implementation_and_tests": "single-slot swap isolation; test_day_controls.py/e2e/smoke.cjs",
+      "manual_cases": "M05-01 through M05-04"
+    },
+    {
+      "story": "[#24 [Grocery] Generate grocery list from plan](https://github.com/ethanKlose/CS4501-Startup-0-elbaum/issues/24)",
+      "implementation_and_tests": "case/unit-normalized merged groceries; test_story_grocery_acceptance.py/test_grocery.py",
+      "manual_cases": "M05-01 through M05-04"
+    },
+    {
+      "story": "[#25 [Grocery] Exclude pantry items from list](https://github.com/ethanKlose/CS4501-Startup-0-elbaum/issues/25)",
+      "implementation_and_tests": "full and partial pantry deductions; test_inventory.py/test_grocery.py",
+      "manual_cases": "M05-01 through M05-04"
+    },
+    {
+      "story": "[#26 [Grocery] Group list by store section](https://github.com/ethanKlose/CS4501-Startup-0-elbaum/issues/26)",
+      "implementation_and_tests": "each item in one store section; test_story_grocery_acceptance.py/test_grocery.py",
+      "manual_cases": "M05-01 through M05-04"
+    },
+    {
+      "story": "[#27 [Grocery] Check off items while shopping](https://github.com/ethanKlose/CS4501-Startup-0-elbaum/issues/27)",
+      "implementation_and_tests": "persisted check-offs and failed-save rollback; test_grocery.py/e2e/smoke.cjs",
+      "manual_cases": "M06-01 through M06-04"
+    },
+    {
+      "story": "[#28 [Grocery] Send list to Instacart](https://github.com/ethanKlose/CS4501-Startup-0-elbaum/issues/28)",
+      "implementation_and_tests": "Instacart shopping-list handoff; test_story_checkin_handoff.py; LIVE KEY REQUIRED",
+      "manual_cases": "M06-01 through M06-04"
+    },
+    {
+      "story": "[#29 [Check-in] Mark meals cooked or skipped](https://github.com/ethanKlose/CS4501-Startup-0-elbaum/issues/29)",
+      "implementation_and_tests": "meal states and rating reset; test_story_checkin_handoff.py/test_checkin.py",
+      "manual_cases": "M06-01 through M06-04"
+    },
+    {
+      "story": "[#30 [Check-in] Rate cooked meals](https://github.com/ethanKlose/CS4501-Startup-0-elbaum/issues/30)",
+      "implementation_and_tests": "ratings feed future preferences; test_checkin.py",
+      "manual_cases": "M06-01 through M06-04"
+    },
+    {
+      "story": "[#31 [Check-in] Weekly check-in](https://github.com/ethanKlose/CS4501-Startup-0-elbaum/issues/31)",
+      "implementation_and_tests": "validated check-in, no silent truncation; test_story_checkin_handoff.py/test_checkin.py",
+      "manual_cases": "M06-01 through M06-04"
+    },
+    {
+      "story": "[#32 [Check-in] Carry leftover pantry items into next week](https://github.com/ethanKlose/CS4501-Startup-0-elbaum/issues/32)",
+      "implementation_and_tests": "idempotent inventory carry-over/undo; test_inventory.py/test_inventory_concurrency.py/test_history_undo.py",
+      "manual_cases": "M06-01 through M06-04"
+    }
+  ]
+}

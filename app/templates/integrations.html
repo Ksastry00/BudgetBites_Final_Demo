@@ -10,7 +10,7 @@
   </ul>
   <p>Send meals, outside meals and scheduled prep blocks to your primary Google Calendar. Click Sync after changing a plan; syncing updates this week's BudgetBites events and removes obsolete ones. Other weeks and your personal events stay in place.</p>
   <p class="muted">This is a one-way sync. Google edits do not change your plan and can be overwritten on the next sync. Nothing syncs in the background.</p>
-  {% if not google_configured %}<p class="alert info">Google Calendar setup is needed on this installation. Follow BETA_INTEGRATIONS.md in the repository. Calendar-file export works without setup.</p>{% endif %}
+  {% if not google_configured %}<p class="alert info">Google Calendar setup is needed on this installation. Follow STARTUP.md in the repository. Calendar-file export works without setup.</p>{% endif %}
   {% if google_configured and not google_connected %}
   <form method="post" action="/integrations/google/connect"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn primary">Connect Google Calendar</button></form>
   {% endif %}
@@ -33,7 +33,7 @@
 <section class="card pad-lg" data-testid="instacart-integration">
   <h2>Instacart</h2>
   <p>Transfer unchecked grocery items to an Instacart shopping page, choose your store, and review product matches, dietary labels, package sizes and current prices there. Sending a list never places an order.</p>
-  {% if instacart_configured %}<p><strong>Shopping-list handoff configured</strong></p>{% else %}<p class="alert info">An Instacart developer API key is needed on this installation. Your OpenAI key cannot be used here. See BETA_INTEGRATIONS.md.</p>{% endif %}
+  {% if instacart_configured %}<p><strong>Shopping-list handoff configured</strong></p>{% else %}<p class="alert info">An Instacart developer API key is needed on this installation. Your OpenAI key cannot be used here. See STARTUP.md.</p>{% endif %}
   <a class="btn primary" href="/grocery">Open grocery list</a>
 </section>
 {% endblock %}

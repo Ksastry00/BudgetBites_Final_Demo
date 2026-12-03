@@ -23,7 +23,7 @@ def test_google_real_sync_update_and_cleanup(live_environment):
     if not email:
         pytest.fail('Set LIVE_GOOGLE_USER_EMAIL to the local account you connected through /integrations',pytrace=False)
     if not google.configured():
-        pytest.fail('Complete Google setup in BETA_INTEGRATIONS.md first',pytrace=False)
+        pytest.fail('Complete Google setup in STARTUP.md first',pytrace=False)
     with SessionLocal() as db:
         user=db.scalar(select(User).where(User.email==email))
         if not user:
@@ -90,7 +90,7 @@ def test_kroger_real_store_and_product_search_without_cart_write(live_environmen
     if not email:
         pytest.fail('Set LIVE_KROGER_USER_EMAIL to the local PlateJoy account connected to Kroger',pytrace=False)
     if not kroger.configured():
-        pytest.fail('Complete the local developer settings in KROGER_SETUP.md first',pytrace=False)
+        pytest.fail('Complete the local developer settings in STARTUP.md first',pytrace=False)
     with SessionLocal() as db:
         user=db.scalar(select(User).where(User.email==email))
         if not user:pytest.fail('No matching account exists in this local database',pytrace=False)

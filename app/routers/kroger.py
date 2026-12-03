@@ -16,7 +16,7 @@ from app.services.preferences import get_preferences, save_preferences
 
 router=APIRouter()
 MESSAGES={
-    'configuration':'Kroger needs local developer credentials. See KROGER_SETUP.md.',
+    'configuration':'Kroger needs local developer credentials. See STARTUP.md.',
     'connected':'Kroger connected. Open Grocery to choose a store and review products.',
     'cancelled':'Kroger connection cancelled. Your grocery list is unchanged.',
     'state':'This connection request expired or could not be verified. Connect Kroger again.',
