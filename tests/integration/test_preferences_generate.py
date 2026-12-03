@@ -1,5 +1,6 @@
 """Save all preferences and replace the active plan through one real HTTP action."""
 import pytest
+from html import unescape
 from sqlalchemy import select
 from app.models import Plan,Profile
 from app.services.llm import get_llm
@@ -11,7 +12,7 @@ pytestmark=pytest.mark.integration
 
 def test_save_and_generate_uses_new_settings_and_replaces_active_plan(application,web):
     onboard(web);generate(web);old=snapshot(application)
-    page=web.get('/survey').text
+    page=unescape(web.get('/survey').text)
     assert 'formaction="/survey/generate"' in page
     assert 'Save & generate plan' in page and 'Save only' in page
     result=post(web,'/survey/generate',complete_form(budget='150',protein_target='90',restrictions=['vegetarian']))

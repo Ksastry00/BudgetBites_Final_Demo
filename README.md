@@ -8,6 +8,7 @@ Meal planning for UVA students: plan a varied week around your budget, nutrition
 
 - Guided preferences with simultaneous calorie/protein goals and kitchen/schedule settings.
 - Weekly calendar, recipe details, pins, swaps, regeneration and private history.
+- Responsive phone/tablet layouts: readable daily meal cards, five labelled navigation tabs, touch-sized controls and single-column shopping cards.
 - Ingredient-tag screening, budget/nutrition checks and clear daily goal differences. Routine tradeoffs appear as plan notes; genuine failures, dietary conflicts and missing checks remain distinct.
 - Pantry-aware grocery lists, package-cost estimates, cooking check-ins and ratings.
 - Ten harvest-share options with local product photos, account-based group counts, orders, pickup codes, fulfillment, cancellation and explicit pantry receipt.
@@ -40,6 +41,14 @@ python -m pytest live_tests --run-live --live-case week --live-max-calls 3 --liv
 ```
 
 This runs the weekly case with up to three paid API attempts. Run `smoke` and `restricted` separately to give each its own retry allowance. Each command writes `test-results/live-openai-report.json`. The price guard uses estimates, not an account-wide billing cap. Live results must be measured with a valid key; collecting or skipping these cases does not prove model quality. See [testing instructions](TESTING.md#live-openai-model-checks-real-requests) for individual cases, limits and interpreting failures.
+
+## Phone and tablet support
+
+Phone screens show meals as daily cards instead of squeezing a week into seven columns. Preferences, nutrition notes, groceries, harvest checkout and recipe dialogs fit narrow screens. History remains in the account menu; Kroger’s review bar sits above the bottom navigation. The shared [responsive stylesheet](app/static/responsive.css) loads after component styles; existing desktop layouts and server-side behavior are retained.
+
+Run `npm run test:e2e:mobile` after the setup in [TESTING.md](TESTING.md#mobile-layout-and-touch-workflows). It checks 320–1440px Chromium viewports with synthetic accounts and no paid API calls. Emulation is not a substitute for a physical iPhone/Android check. The dedicated mobile workflow also runs on pushes to `Final_Demo` and `KS_Work`; inspect its result in GitHub Actions.
+
+For this layout update, merge the supplied commits into `Final_Demo` and push to your fork with `git push demo Final_Demo`. Render can redeploy the same service; no new environment variables, credentials or database changes are required.
 
 ## Data and assets
 

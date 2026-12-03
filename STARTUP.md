@@ -128,3 +128,14 @@ Password recovery writes to a private `.local-mail` outbox in development when S
 | Schema/migration error | Back up the database and inspect the error. `python -m alembic upgrade head` applies migrations; do not use `make reset` as an upgrade. |
 
 `docker compose up --build` is optional; the compose file uses a persistent volume. Never use `docker compose down -v` when preserving data. Production configuration requires `APP_ENV=production`, an HTTPS `PUBLIC_BASE_URL`, a random session secret and appropriately configured provider applications. Local setup is not a claim of production readiness.
+
+## Deploying a layout-only update
+
+The phone/tablet stylesheet needs no new environment variables, migrations or front-end build step. In the existing local repository, switch to `Final_Demo`, merge the supplied update, then push to your fork:
+
+```bash
+git switch Final_Demo
+git push demo Final_Demo
+```
+
+If Render Auto-Deploy is enabled for that branch, it deploys the new commit. Otherwise use Manual Deploy → Deploy latest commit. Keep the current PostgreSQL connection and environment settings. Check the hosted URL on a phone after deployment; existing hosted accounts and data stay in the same database.
