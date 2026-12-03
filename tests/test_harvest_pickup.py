@@ -54,10 +54,10 @@ def test_cancel_releases_capacity_and_reorder_preserves_snapshot(client):
 
 def test_real_local_group_counts_and_no_repeated_caveats(client):
     signup(client)
-    assert '0/12 members' in client.get('/local-food').text
+    assert '0 joined' in client.get('/local-food').text
     order(client)
     text=client.get('/local-food').text
-    assert '1/12 members' in text
+    assert '1 joined' in text
     assert 'PROTOTYPE SANDBOX' in text
     assert 'illustrative' not in text.lower() and 'proposed' not in text.lower()
 

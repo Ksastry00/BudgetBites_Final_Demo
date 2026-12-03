@@ -55,7 +55,7 @@ def test_ten_shares_are_tagged_priced_and_filtered():
     from app.services.pricing import plan_checkout
     from app.services.diet import meal_violations
     assert len(BUNDLES)==10 and len({b['id'] for b in BUNDLES})==10
-    assert {b['art_x'] for b in BUNDLES}=={0,354.8,709.6,1064.4,1419.2}
+    assert {b['photo'] for b in BUNDLES}=={'vegetables','roots','eggs','chicken','plants','mushrooms'}
     for bundle in BUNDLES:
         assert calculate(bundle['contents'])[0]>0
         assert plan_checkout([{'ingredients':bundle['contents'],'name':bundle['name']}],[],{})[0]>0

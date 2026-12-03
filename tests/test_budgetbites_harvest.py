@@ -105,3 +105,20 @@ def test_checkout_rechecks_diet_and_preserves_order_history(client):
     assert client.post('/local-food/orders',data={'pickup':'grounds'}).status_code==422
     client.post('/local-food/reserve',data={'bundle_id':'protein','quantity':0})
     assert reference in client.get('/local-food/review').text
+
+def test_harvest_photos_load_from_local_assets(client):
+    from html.parser import HTMLParser
+    signup(client)
+    class Images(HTMLParser):
+        def __init__(self):super().__init__();self.images=[]
+        def handle_starttag(self,tag,attrs):
+            attrs=dict(attrs)
+            if tag=='img' and '/images/harvest/' in attrs.get('src',''):
+                self.images.append(attrs)
+    parser=Images();parser.feed(client.get('/local-food').text)
+    assert len(parser.images)==11 # Ten share cards and one hero.
+    assert all(image.get('alt') and image.get('width') and image.get('height') for image in parser.images)
+    for src in {image['src'] for image in parser.images}:
+        response=client.get(src)
+        assert response.status_code==200 and response.headers['content-type'].startswith('image/webp')
+        assert response.content[:4]==b'RIFF' and len(response.content)<100000
