@@ -44,6 +44,25 @@ async function post(url, form = {}) {
   return context.request.post(url, {form, headers: {'X-CSRF-Token': csrf.value}, maxRedirects: 0});
 }
 
+async function landingFits(label) {
+  await fits(label);
+  // The hero intentionally clips decoration, so document.scrollWidth alone
+  // misses oversized grid children and text hidden by that clipping boundary.
+  const clipped = await page.locator('.lp-hero-in, .lp-hero-in > div, .lp-sub, .lp-badge, .lp-trust, .mock, .mock-day, .mock-ev')
+    .evaluateAll(elements => elements.filter(element => {
+      const r = element.getBoundingClientRect();
+      const textClips = element.matches('.lp-sub, .lp-badge, .mock-ev') && element.scrollWidth > element.clientWidth + 1;
+      return r.width && (r.left < -1 || r.right > innerWidth + 1 || textClips);
+    }).map(element => ({class: element.className, width: element.getBoundingClientRect().width})));
+  assert.deepEqual(clipped, [], label + ': clipped landing content');
+  assert.equal(await page.locator('.mock-day').count(), 7, 'Every sample day must remain present');
+}
+
+function writeReport() {
+  fs.writeFileSync(path.join(results, 'report.json'), JSON.stringify({started_at: startedAt,
+    finished_at: new Date().toISOString(), browser: browser.version(), checks, page_errors: errors}, null, 2));
+}
+
 (async () => {
   let healthy = false;
   for (let attempt = 0; attempt < 150; attempt++) {
@@ -61,6 +80,24 @@ async function post(url, form = {}) {
   await context.route('**/*', route => new URL(route.request().url()).origin === baseURL ? route.continue() : route.abort());
   page = await context.newPage();
   page.on('pageerror', error => errors.push(error.message));
+  for (const width of [320, 375, 390, 430, 768, 1024, 1440]) {
+    await page.setViewportSize({width, height: 844});
+    await page.goto('/');
+    for (const theme of ['light', 'dark']) {
+      await page.evaluate(theme => document.documentElement.setAttribute('data-theme', theme), theme);
+      await landingFits(`landing ${theme} ${width}px`);
+      if (width === 375) {
+        await page.screenshot({path: path.join(results, `landing-375-${theme}.png`), fullPage: true});
+        await page.screenshot({path: path.join(results, `landing-375-${theme}-viewport.png`)});
+      }
+    }
+    await page.evaluate(() => document.documentElement.style.fontSize = '20px');
+    await landingFits(`landing enlarged text ${width}px`);
+    await page.evaluate(() => document.documentElement.style.fontSize = '');
+  }
+  console.log('PASS landing hero text and all seven preview days at 320–1440px, both themes and enlarged text');
+  if (process.argv.includes('--landing-only')) { assert.deepEqual(errors, []); writeReport(); return; }
+  await page.setViewportSize({width: 375, height: 812});
   for (const url of ['/', '/login', '/register']) {
     await page.goto(url); await fits('public ' + url);
   }
@@ -208,8 +245,7 @@ async function post(url, form = {}) {
   await fits('dark mode');
   await page.screenshot({path: path.join(results, 'plan-390-dark.png'), fullPage: true});
   assert.deepEqual(errors, []);
-  fs.writeFileSync(path.join(results, 'report.json'), JSON.stringify({started_at: startedAt,
-    finished_at: new Date().toISOString(), browser: browser.version(), checks, page_errors: errors}, null, 2));
+  writeReport();
   console.log(`PASS ${checks.length} layout checks, dark-mode persistence and no browser exceptions`);
 })().catch(async error => {
   console.error(error); console.error(serverLog.slice(-2500)); process.exitCode = 1;

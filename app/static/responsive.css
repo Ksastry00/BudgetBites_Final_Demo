@@ -4,6 +4,44 @@
 main.page, .card, fieldset { min-width: 0; }
 img { max-width: 100%; }
 
+/* The decorative hero clips its background. Its grid children must still be
+   allowed to shrink, or their min-content width silently clips real content. */
+.lp-hero-in > *, .lp-visual, .mock, .mock-day, .spot > * { min-width: 0; }
+.lp-hero-in > * { max-width: 100%; }
+.lp-badge { max-width: 100%; }
+.lp-badge b { flex: none; }
+.mock-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.mock-ev { min-width: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 980px) {
+  .lp-hero-in { grid-template-columns: minmax(0, 1fr); }
+  .lp-visual .float-chip { display: none; }
+}
+
+@media (max-width: 600px) {
+  .lp-hero-in { padding: 28px 16px 32px; gap: 24px; }
+  .lp-hero h1 { font-size: clamp(2rem, 8.5vw, 2.8rem); line-height: 1.15; }
+  .lp-sub { max-width: 100%; font-size: 1rem; line-height: 1.7; }
+  .lp-badge { font-size: .72rem; line-height: 1.5; border-radius: 14px; }
+  .lp-cta { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .lp-trust { gap: 10px 16px; font-size: .8rem; }
+  .mock { padding: 10px; border-radius: 16px; }
+  .mock-bar { flex-wrap: wrap; gap: 4px; }
+  .mock-bar i { width: 8px; height: 8px; }
+  .mock-bar b { margin-left: 6px; }
+  .mock-bar .chip { font-size: .65rem; padding: 4px 6px; }
+  .mock-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .mock-day { min-height: 0; padding: 10px 8px; gap: 6px; }
+  .mock-day h6 { font-size: .7rem; margin-bottom: 4px; }
+  .mock-ev { font-size: .72rem; line-height: 1.45; padding: 7px; }
+  .lp-section { padding: 48px 16px 0; }
+  .spot { padding: 22px 16px; gap: 24px; }
+  .timeline, .tl { min-width: 0; }
+  .tl { flex-wrap: wrap; }
+  .lp-final { padding-inline: 16px; margin-top: 48px; }
+  .band { padding: 36px 18px; }
+}
+
 /* Tablet shell: all five destinations remain labelled and reachable. */
 @media (max-width: 980px) {
   html { scroll-padding-top: 90px; scroll-padding-bottom: calc(var(--mobile-nav-height) + 16px); }
