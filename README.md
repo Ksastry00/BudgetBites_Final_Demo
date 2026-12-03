@@ -31,15 +31,15 @@ External shopping actions require account setup and explicit confirmation. Kroge
 
 ## Real-model testing
 
-The opt-in OpenAI suite checks real preference extraction, a full nutrition-goal week and a vegetarian/nut-allergy week. It verifies raw model answers before repairs can hide mistakes, then exercises saving and using the generated plan. Ordinary tests remain offline and free.
+The opt-in OpenAI suite checks real preference extraction, a full nutrition-goal week and a vegetarian/nut-allergy week. OpenAI planning uses a strict response schema with exact recipe names permitted for each meal slot. The suite verifies raw model answers before repairs can hide mistakes, then exercises saving and using the generated plan. Ordinary tests remain offline and free.
 
 With your own `OPENAI_API_KEY` in ignored `.env` and development dependencies installed:
 
 ```bash
-python -m pytest live_tests --run-live --live-case all --live-max-calls 3 --live-budget-usd 0.05 -q
+python -m pytest live_tests --run-live --live-case week --live-max-calls 3 --live-budget-usd 0.05 -q
 ```
 
-This permits up to three paid API attempts across the run and writes `test-results/live-openai-report.json`. The price guard uses estimates, not an account-wide billing cap. Live results must be measured with a valid key; collecting or skipping these cases does not prove model quality. See [testing instructions](TESTING.md#live-openai-model-checks-real-requests) for individual cases, limits and interpreting failures.
+This runs the weekly case with up to three paid API attempts. Run `smoke` and `restricted` separately to give each its own retry allowance. Each command writes `test-results/live-openai-report.json`. The price guard uses estimates, not an account-wide billing cap. Live results must be measured with a valid key; collecting or skipping these cases does not prove model quality. See [testing instructions](TESTING.md#live-openai-model-checks-real-requests) for individual cases, limits and interpreting failures.
 
 ## Data and assets
 

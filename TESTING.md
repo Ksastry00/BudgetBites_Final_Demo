@@ -91,20 +91,22 @@ Start with the cheapest case (one real request):
 python -m pytest live_tests --run-live --live-case smoke --live-max-calls 1 --live-budget-usd 0.02 -q
 ```
 
-Run all three with **a shared cap of three API attempts**, not three per test:
+Optional combined run with **a shared cap of three API attempts**, not three per test (this can exhaust the cap when any case needs retries; separate runs below are recommended):
 
 ```bash
 python -m pytest live_tests --run-live --live-case all --live-max-calls 3 --live-budget-usd 0.05 -q
 ```
 
-Or run one planning case at a time, allowing up to two requests:
+Recommended: run one planning case at a time, allowing up to three requests each:
 
 ```bash
-python -m pytest live_tests --run-live --live-case week --live-max-calls 2 --live-budget-usd 0.05 -q
-python -m pytest live_tests --run-live --live-case restricted --live-max-calls 2 --live-budget-usd 0.05 -q
+python -m pytest live_tests --run-live --live-case week --live-max-calls 3 --live-budget-usd 0.05 -q
+python -m pytest live_tests --run-live --live-case restricted --live-max-calls 3 --live-budget-usd 0.05 -q
 ```
 
 Each separate command has a fresh budget. Do not use parallel workers or include `tests/` in the same invocation: offline fixtures deliberately clear provider keys. An incomplete model response may trigger the app's gap-filling request, consuming the shared cap. If the cap is exhausted, remaining enabled cases fail rather than silently count as passes. Authentication errors, rate limits, invalid JSON, model-quality failures and spending limits remain failures. They are not evidence that the user's constraints are impossible. Do not repeatedly rerun a failure without inspecting it.
+
+OpenAI planning uses strict JSON Schema: each slot has its own enum of approved recipe names, and gap-repair calls constrain days/slots to those still required. Coverage, ingredient tags, nutrition, budget and variety still need independent checks; structured output alone does not prove those properties. The strict live assertions remain in place.
 
 Production compares the real-model candidate with locally generated alternatives. A local winner is allowed, but **cannot hide a bad raw model response**: those raw assertions run independently. The report records the saved engine so a local winner is never presented as an AI-selected plan. Model outputs can vary; a failed goal check is a useful observed quality failure, not a reason to replace the answer with a fixture.
 
