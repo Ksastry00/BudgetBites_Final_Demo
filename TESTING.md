@@ -61,6 +61,12 @@ npm run test:e2e:mobile
 
 The script starts its own app on `127.0.0.1:8145`, uses a disposable database and operator account, clears model keys and blocks non-local browser requests. It does not touch your local database, call a paid model, connect a retailer or place a real order. Use `E2E_MOBILE_PORT` to choose another free port. `PYTHON` can point to your virtual environment executable if it is not activated.
 
+Landing checks inspect the actual bounds of the hero text and sample-day cards, not just the document width: a decorative `overflow:hidden` container can otherwise conceal clipping. They cover all seven sample days in light/dark themes and enlarged root text at every viewport. To run only these checks:
+
+```bash
+npm run test:e2e:mobile -- --landing-only
+```
+
 Checks cover 320, 375, 390, 430, 768, 1024 and 1440px widths, public authentication pages, all preference steps, both goals, pantry draft preservation, generation, daily meal dialogs, nutrition/plan notes, grocery persistence, ten harvest cards, image/text boundaries, share filtering, pickup reservation/collection, history and dark-mode persistence. The shopping component fixture renders the production Jinja template with synthetic listings to test quantity controls and verify the fixed review bar does not overlap navigation. That fixture is layout evidence, not live Kroger integration evidence.
 
 `test-results/mobile/` contains screenshots and a JSON layout report from a successful run; on failure it contains a screenshot and the command exits unsuccessfully. `.github/workflows/mobile.yml` runs this suite for `Final_Demo`/`KS_Work` pushes and pull requests. Browser installation failures or unexecuted checks are not passes.

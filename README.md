@@ -44,7 +44,7 @@ This runs the weekly case with up to three paid API attempts. Run `smoke` and `r
 
 ## Phone and tablet support
 
-Phone screens show meals as daily cards instead of squeezing a week into seven columns. Preferences, nutrition notes, groceries, harvest checkout and recipe dialogs fit narrow screens. History remains in the account menu; Kroger’s review bar sits above the bottom navigation. The shared [responsive stylesheet](app/static/responsive.css) loads after component styles; existing desktop layouts and server-side behavior are retained.
+Phone screens show meals as daily cards instead of squeezing a week into seven columns. The public landing preview also reflows all seven sample days into two columns; hero text stays within the screen rather than being clipped by decorative overflow. Preferences, nutrition notes, groceries, harvest checkout and recipe dialogs fit narrow screens. History remains in the account menu; Kroger’s review bar sits above the bottom navigation. The shared [responsive stylesheet](app/static/responsive.css) loads after component styles; existing desktop layouts and server-side behavior are retained.
 
 Run `npm run test:e2e:mobile` after the setup in [TESTING.md](TESTING.md#mobile-layout-and-touch-workflows). It checks 320–1440px Chromium viewports with synthetic accounts and no paid API calls. Emulation is not a substitute for a physical iPhone/Android check. The dedicated mobile workflow also runs on pushes to `Final_Demo` and `KS_Work`; inspect its result in GitHub Actions.
 
