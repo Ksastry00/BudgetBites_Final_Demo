@@ -26,7 +26,7 @@ def test_screenshot_request_replaces_old_calendar_and_reports_actual_goals(appli
     assert new['settings']['closest']['shopping']==new['settings']['checkout_total']
     page=web.get('/').text
     assert 'generator failed' not in page.lower() and 'Preferences saved, but' not in page
-    if new['warnings']:assert 'data-testid="closest-plan"' in page and 'Closest available plan' in page
+    if new['warnings']:assert 'data-testid="closest-plan"' in page and 'Plan notes' in page
     assert web.get(f'/plans/{old["id"]}').status_code==200
 
 

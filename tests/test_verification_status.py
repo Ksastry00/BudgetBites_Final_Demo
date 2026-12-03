@@ -39,7 +39,7 @@ def test_legacy_plan_is_unverified_when_rule_snapshot_is_missing(client):
     with client.app.state.session_factory() as db:
         p=db.scalar(select(Plan));st=dict(p.settings);st.pop('restrictions');p.settings=st;db.commit()
     html=client.get('/').text
-    assert checks(html)['Diet and kitchen rules']=='Not recorded' and 'Needs review' in html
+    assert checks(html)['Diet and kitchen rules']=='Not recorded' and 'Checks incomplete' in html
 
 
 def test_clean_plan_shows_individual_scoped_checks(client):

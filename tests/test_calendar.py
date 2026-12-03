@@ -79,7 +79,7 @@ def test_plan_warnings_are_shown(planned):
         p.warnings = ["Wednesday has 1250 calories; the target is 2000."]
         s.commit()
     page = planned.get("/").text
-    assert 'data-testid="plan-warnings"' in page and "Heads up" in page and "Wednesday has 1250" in page
+    assert 'data-testid="plan-warnings"' in page and "Plan notes" in page and "Wednesday has 1250" in page
 
 
 def test_batch_cooking_covers_a_no_cook_day(client):

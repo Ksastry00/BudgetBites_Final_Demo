@@ -74,3 +74,45 @@ def test_rendered_plan_has_one_daily_overview_and_full_messages(client):
     assert 'Protein goal' in html and 'Calorie goal' in html
     assert 'Wednesday' in html and 'Daily totals and differences are shown above.' in html
     assert 'Planned meal totals and signed differences' in html
+
+def test_routine_notes_are_not_presented_as_failures():
+    from app.services.notice_summary import presentation
+    p=plan(calories=2000,protein=125)
+    p.warnings=['Breakfast variety target adjusted from 3 to 2.', 'Monday needs 90 cooking minutes but only 45 are available.']
+    state={'label':'Closest available plan','needs_review':True,'checks':[
+        {'label':'Diet and kitchen rules','status':'Passed'},
+        {'label':'Nutrition goal','status':'Passed'},
+        {'label':'Cooking schedule','status':'Needs review'},
+        {'label':'Meal variety','status':'Needs review'}]}
+    result=presentation(p,state,summarize(p))
+    assert result['tone']=='neutral' and result['label']=='Plan notes'
+    assert result['title']=='Your week is ready'
+    assert result['topics']==['Cooking schedule','Recipe variety']
+    assert 'not all' not in result['description'].lower()
+
+
+def test_unmet_nutrition_remains_explicit_without_error_styling():
+    from app.services.notice_summary import presentation
+    p=plan();nutrition=summarize(p)
+    state={'label':'Needs review','needs_review':True,'checks':[{'label':'Nutrition goal','status':'Needs review'}]}
+    result=presentation(p,state,nutrition)
+    assert result['tone']=='neutral' and 'Nutrition targets' in result['topics']
+    assert nutrition['review_days']==7 and nutrition['average_review']
+    assert p.warnings
+
+@pytest.mark.parametrize('row',[
+    {'label':'Diet and kitchen rules','status':'Needs review'},
+    {'label':'Meal coverage','status':'Needs review'},
+    {'label':'Diet and kitchen rules','status':'Not recorded'}])
+def test_safety_and_missing_evidence_keep_attention(row):
+    from app.services.notice_summary import presentation
+    p=plan();p.warnings=[]
+    state={'label':'Needs review','needs_review':True,'checks':[row]}
+    assert presentation(p,state,summarize(p))['tone']=='attention'
+
+
+def test_dietary_warning_cannot_be_downgraded_by_passed_snapshot():
+    from app.services.notice_summary import presentation
+    p=plan();p.warnings=['Unverified ingredient in dietary check.']
+    state={'label':'Closest available plan','needs_review':True,'checks':[{'label':'Diet and kitchen rules','status':'Passed'}]}
+    assert presentation(p,state,summarize(p))['tone']=='attention'
