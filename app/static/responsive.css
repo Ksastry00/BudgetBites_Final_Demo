@@ -1,0 +1,186 @@
+/* Responsive overrides load after component styles. Desktop layouts stay intact.
+   Keep scrolling inside intentional table regions rather than hiding overflow. */
+:root { --mobile-nav-height: calc(76px + env(safe-area-inset-bottom, 0px)); }
+main.page, .card, fieldset { min-width: 0; }
+img { max-width: 100%; }
+
+/* Tablet shell: all five destinations remain labelled and reachable. */
+@media (max-width: 980px) {
+  html { scroll-padding-top: 90px; scroll-padding-bottom: calc(var(--mobile-nav-height) + 16px); }
+  body { padding-bottom: 0; }
+  body:has(.mainnav) { padding-bottom: var(--mobile-nav-height); }
+  .topbar { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--surface); }
+  .topbar-in { gap: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .topbar-end { gap: 8px; }
+  .topbar-end > a[href="/plans"] { display: none; } /* Also in the account menu. */
+  .mainnav {
+    position: fixed; inset: auto 0 0; z-index: 50;
+    height: var(--mobile-nav-height); margin: 0;
+    display: flex; align-items: stretch; justify-content: space-around; gap: 0;
+    padding: 6px max(4px, env(safe-area-inset-right, 0px))
+      calc(6px + env(safe-area-inset-bottom, 0px)) max(4px, env(safe-area-inset-left, 0px));
+    background: var(--surface); border-top: 1px solid var(--line);
+    box-shadow: 0 -4px 18px rgb(15 40 30 / 5%);
+  }
+  .mainnav a {
+    flex: 1 1 0; min-width: 0; min-height: 56px; padding: 6px 2px;
+    flex-direction: column; justify-content: center; gap: 5px;
+    border-radius: 10px; font-size: .7rem; line-height: 1.25; text-align: center;
+  }
+  .mainnav a span { max-width: 100%; overflow-wrap: anywhere; }
+  .mainnav a .ic { width: 20px; height: 20px; }
+  .mainnav a:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+  .usermenu .menu { max-width: calc(100vw - 24px); }
+  main.page { padding-bottom: 40px; }
+  [id] { scroll-margin-top: 90px; }
+}
+
+/* A readable daily agenda replaces the compressed seven-column timetable. */
+@media (max-width: 900px) {
+  .gcal-head, .gutter { display: none; }
+  .gcal .gcal-body, .gcal.is-agenda .gcal-body {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 12px; padding: 12px;
+  }
+  .gcal .gcol {
+    height: auto; min-width: 0; margin: 0; padding: 12px;
+    display: flex; flex-direction: column; gap: 8px;
+    border: 1px solid var(--line); border-radius: 14px;
+    background: var(--surface); background-image: none;
+  }
+  .gcal .gcol.today { border-color: var(--brand); }
+  .gcal .m-dayhead { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-weight: 800; }
+  .gcal .m-skip { display: block; }
+  .gcal .daybtn { opacity: 1; min-height: 44px; border: 1px solid var(--line); padding: 8px; }
+  .gcal .event, .gcal .event:hover {
+    position: static; width: auto; height: auto; min-height: 64px; padding: 12px;
+    transform: none; overflow-wrap: anywhere;
+  }
+  .gcal .event .e-title { display: block; overflow: visible; -webkit-line-clamp: unset; font-size: .92rem; line-height: 1.4; }
+  .gcal .event .e-time, .gcal .event .e-meta { font-size: .75rem; }
+  .gcal .event .e-meta { white-space: normal; margin-top: 4px; }
+  .gcal .gskipped { position: static; }
+  .view-switch { display: none; } /* Both modes use the same daily layout here. */
+  .legend { gap: 10px; }
+}
+
+/* Phone controls: no forced zoom, clipped labels or compressed action rows. */
+@media (max-width: 600px) {
+  .topbar-in { height: 62px; padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); gap: 8px; }
+  .brand { font-size: 1rem; gap: 6px; }
+  .brand .ic { width: 28px; height: 28px; padding: 5px; }
+  .brand em { display: none; }
+  .topbar-end { gap: 6px; }
+  .topbar-end .btn { font-size: .78rem; padding: 8px 10px; }
+  .iconbtn, .usermenu summary, .avatar { width: 44px; height: 44px; }
+  .mainnav a { font-size: .64rem; }
+  .mode-banner { font-size: .7rem; padding: 7px 12px; }
+  main.page { padding: 18px 12px 32px; }
+  h1 { overflow-wrap: anywhere; }
+  .card { overflow-wrap: anywhere; }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea,
+  .planning-page input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  .planning-page select, .planning-page textarea { font-size: 16px; max-width: 100%; min-width: 0; }
+  input, select, textarea { touch-action: manipulation; }
+  .btn { min-height: 44px; white-space: normal; text-align: center; line-height: 1.4; }
+  .btn, button { touch-action: manipulation; }
+  .row > *, .page-head > *, .cal-top > * { min-width: 0; }
+  .page-head, .cal-top { align-items: stretch; gap: 14px; }
+  .page-head > .row, .cal-top > .row { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 8px; }
+  .page-head > .row > *, .cal-top > .row > *, .cal-top > .row .btn, .page-head > .row .btn { width: 100%; }
+  .page-head > .row > form, .cal-top > .row > form { display: flex; margin: 0; }
+  .page-head > .row .btn, .cal-top > .row .btn { height: 100%; }
+  .gcal .gcal-body, .gcal.is-agenda .gcal-body { grid-template-columns: minmax(0, 1fr); padding: 0; }
+  .cal-side { grid-template-columns: minmax(0, 1fr); }
+  .side-card { padding: 16px; }
+  .notice, .plan-overview { overflow-wrap: anywhere; }
+  .notice > .btn { margin-left: 0; width: 100%; }
+  .overview-facts > span { max-width: 100%; }
+  .nutrition-table { font-size: 11px; }
+  .nutrition-table th, .nutrition-table td { padding: 9px 3px; }
+
+  /* Wizard: one clear form column, aligned presets and separate save actions. */
+  .planning-page .wstep { padding: 18px 14px; }
+  .planning-heading { margin-top: 0; }
+  .planning-section-title { gap: 10px; margin-bottom: 20px; }
+  .planning-section-title h2 { font-size: 1.15rem; }
+  .planning-section-icon { flex-basis: 38px; width: 38px; height: 38px; }
+  .planning-page .planning-goals, .planning-page .planning-budget,
+  .planning-window-grid, .planning-time-grid { grid-template-columns: minmax(0, 1fr); }
+  .planning-page .planning-budget-presets { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .planning-page .pill { min-height: 44px; min-width: 0; padding: 7px 3px; }
+  .planning-page .dayrow { grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding: 12px; }
+  .planning-page .dayrow .mins { grid-column: 1; grid-row: 2; max-width: 150px; }
+  .planning-page .dayrow .presets { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+  .planning-page .wiz-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+  .planning-page .wiz-nav [data-next] { grid-column: 2; grid-row: 1; }
+  .planning-nav-note { grid-column: 1 / -1; grid-row: 2; }
+  .planning-page .planning-save-actions { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); }
+  .planning-page .planning-save-actions .btn { width: 100%; }
+  .planning-equipment { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .planning-day-buttons { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .planning-day-buttons .chipcheck > span, .planning-equipment .chipcheck > span { min-height: 44px; }
+  .planning-page .planning-advanced > summary { flex-wrap: wrap; }
+  .planning-meal-grid { min-width: 0; }
+  .planning-meal-grid th:first-child { width: 76px; }
+  .planning-meal-grid th, .planning-meal-grid td, .planning-meal-grid tbody th { padding: 8px 3px; }
+  .meal-toggle > span { min-height: 44px; padding: 4px 1px; font-size: .62rem; gap: 2px; flex-wrap: wrap; }
+  .planning-pantry { padding: 16px; }
+  .planning-page .pantry-add { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .planning-page .pantry-add > :first-child, .planning-page .pantry-add > button { grid-column: 1 / -1; }
+  .pantry li { max-width: 100%; flex-wrap: wrap; overflow-wrap: anywhere; }
+
+  /* Shopping and recipes retain readable quantities and usable tap targets. */
+  .gp-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .gp-stats b { font-size: 1.25rem; }
+  .gsection { padding: 14px; }
+  .gitem { min-height: 48px; gap: 8px; }
+  .gname { min-width: 0; overflow-wrap: anywhere; }
+  .gqty { max-width: 45%; white-space: normal; text-align: right; }
+  .rhero { padding: 20px 16px; }
+  .rstats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rgrid, .ci-layout { grid-template-columns: minmax(0, 1fr); }
+  .md-head, .md-body { padding: 18px; }
+  .md-head h2 { padding-right: 30px; }
+  .md-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .md-actions .btn { width: 100%; }
+  dialog#meal-dialog { max-height: calc(100dvh - var(--mobile-nav-height) - 24px); }
+  .gen-card { max-width: 100%; padding: 24px 18px; }
+
+  /* Harvest photos and content stay in independent, full-width regions. */
+  .harvest-filter { align-items: stretch; flex-direction: column; gap: 8px; }
+  .harvest-filter select { width: 100%; max-width: none; }
+  .share-body { padding: 18px; }
+  .share-sidebar { padding: 18px; }
+  .harvest-layout { grid-template-columns: minmax(0, 1fr); }
+  .harvest-layout > *, .bag-row > div { min-width: 0; }
+  .bag-row > div { overflow-wrap: anywhere; }
+  .reserve-row select, .reserve-row .btn { min-height: 44px; }
+
+  /* Product cards use one column so labels, prices and quantities remain legible. */
+  .kroger-products { grid-template-columns: minmax(0, 1fr); }
+  .kroger-product-visual { height: 170px; }
+  .kroger-product-visual img { max-height: 150px; }
+  .kroger-product-info { padding: 16px; }
+  .kroger-product-info h3 { font-size: 1rem; }
+  .kroger-product-brand, .kroger-product-link, .kroger-product-size { font-size: .8rem; }
+  .kroger-product-search > div { flex-wrap: wrap; }
+  .kroger-product-search .btn { width: 100%; }
+  .kroger-quantity { height: 44px; grid-template-columns: 44px minmax(0, 1fr) 44px; }
+  .kroger-ingredient > summary { flex-wrap: wrap; }
+  .kroger-status { font-size: .65rem; }
+  .kroger-hero h1 { font-size: 1.7rem; }
+  .kroger-filters { flex-wrap: wrap; }
+  .kroger-mobile-review { gap: 8px; padding-inline: 12px; }
+}
+
+@media (max-width: 380px) {
+  .planning-equipment { grid-template-columns: minmax(0, 1fr); }
+  .planning-step-caption > span:last-child { display: none; }
+  .mainnav a { font-size: .6rem; }
+}
+
+/* Separate fixed controls: the Kroger review bar sits above the main tabs. */
+@media (max-width: 800px) {
+  .kroger-mobile-review { bottom: var(--mobile-nav-height); padding-bottom: 12px; z-index: 35; }
+  .kroger-page { padding-bottom: 120px; }
+}
