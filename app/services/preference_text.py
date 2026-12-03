@@ -13,7 +13,7 @@ def interpret(text):
     # Commas carry a food-list trigger; a sentence boundary ends that list.
     for sentence in re.split(r'[.;\n]+', text):
         food_list=False
-        for clause in re.split(r",|\band\s+(?=i\b)",sentence):
+        for clause in re.split(r",|\band\s+(?=i\b|at most\s+\d|\d+\s*(?:minutes?|mins?)\b)",sentence):
             clause=clause.strip()
             if not clause:continue
             days=[i for i,d in enumerate(WEEKDAYS) if re.search(r'\b'+d.lower()+r's?\b|\b'+d[:3].lower()+r's?\b',clause)]
@@ -21,7 +21,10 @@ def interpret(text):
             for pattern,key in DIETS.items():
                 if re.search(r'\b'+pattern+r'\b',clause) and not re.search(r"\b(?:not|no longer)\s+(?:a\s+)?"+pattern+r'\b',clause):
                     excluded.add(key);recognized=True
-            if 'cook' in clause:
+            # A second explicit time limit can inherit "cooking" from the
+            # sentence, but must not inherit the previous weekday's limit.
+            inherited_cooking = days and 'cook' in sentence and re.search(r'\b\d+\s*(?:minutes?|mins?)\b', clause)
+            if 'cook' in clause or inherited_cooking:
                 food_list=False
                 zero=bool(re.search(r"\b(?:no cooking|not cook|can't cook|cannot cook|don't cook|do not cook)\b",clause))
                 number=re.search(r'\b(\d+)\s*(?:minutes?|mins?)\b',clause)

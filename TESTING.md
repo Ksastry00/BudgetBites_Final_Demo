@@ -73,13 +73,44 @@ The detailed 24-case register remains in [CSV](docs/manual/MANUAL_TEST_LOG.csv) 
 
 These are deliberately outside default discovery. They may spend money or change connected accounts; run only with suitable test accounts and explicit intent. Offline tests do not establish real authentication, shopping availability, dietary correctness or payment behavior.
 
-A minimal paid OpenAI smoke test uses the existing budget guard:
+### Live OpenAI model checks (real requests)
+
+These three cases use the application's actual OpenAI client and prompts. The transport forwards requests to `https://api.openai.com`; it does not return stubbed answers. The app runs in-process against a disposable, migrated SQLite database, so it does not alter your local users/plans or require a running Uvicorn server. This is live-model application integration testing, not a deployed-browser test.
+
+| Case | What must pass |
+| --- | --- |
+| `smoke` | The real preference interpreter returns JSON that excludes mushrooms, sets Monday to zero cooking minutes and Wednesday to 15. Both the raw model answer and merged preferences must be correct; offline fallback cannot pass. |
+| `week` | Generate a seven-day, 21-meal week with a $200 budget, 75g daily protein target and 2,000-calorie goal. Check raw slot coverage, approved recipes, basket cost, protein and weekly calorie tolerance; then check saved-plan validators, at least seven distinct dishes, no dish repeated more than four times, recipe/grocery/calendar views, pinning, cooking, rating and check-in. |
+| `restricted` | Generate a vegetarian, nut-allergy week. Check the raw selected recipes against ingredient restrictions and budget; then inspect the saved plan's ingredient tags, full coverage and variety. This does not establish product-label or cross-contact safety. |
+
+**Setup:** install `requirements-dev.txt` and put your own active `OPENAI_API_KEY` in ignored `.env`, as described in [STARTUP.md](STARTUP.md). The suite defaults to `gpt-4o-mini` independently of your app's `OPENAI_MODEL`; only it and its priced snapshot are allowed. Environment credentials take precedence over `.env`. No API key is included in this repository. Use synthetic preferences only.
+
+Start with the cheapest case (one real request):
 
 ```bash
-python -m pytest live_tests --run-live --live-case smoke --live-max-calls 2 --live-budget-usd 0.05 -q
+python -m pytest live_tests --run-live --live-case smoke --live-max-calls 1 --live-budget-usd 0.02 -q
 ```
 
-Set your own `OPENAI_API_KEY` and an allowed model from [the cost guard](live_tests/cost_guard.py). Review its recorded pricing assumptions before relying on the budget. Do not place this command in ordinary CI or run it to diagnose offline failures. Without `--run-live`, paid tests skip.
+Run all three with **a shared cap of three API attempts**, not three per test:
+
+```bash
+python -m pytest live_tests --run-live --live-case all --live-max-calls 3 --live-budget-usd 0.05 -q
+```
+
+Or run one planning case at a time, allowing up to two requests:
+
+```bash
+python -m pytest live_tests --run-live --live-case week --live-max-calls 2 --live-budget-usd 0.05 -q
+python -m pytest live_tests --run-live --live-case restricted --live-max-calls 2 --live-budget-usd 0.05 -q
+```
+
+Each separate command has a fresh budget. Do not use parallel workers or include `tests/` in the same invocation: offline fixtures deliberately clear provider keys. An incomplete model response may trigger the app's gap-filling request, consuming the shared cap. If the cap is exhausted, remaining enabled cases fail rather than silently count as passes. Authentication errors, rate limits, invalid JSON, model-quality failures and spending limits remain failures. They are not evidence that the user's constraints are impossible. Do not repeatedly rerun a failure without inspecting it.
+
+Production compares the real-model candidate with locally generated alternatives. A local winner is allowed, but **cannot hide a bad raw model response**: those raw assertions run independently. The report records the saved engine so a local winner is never presented as an AI-selected plan. Model outputs can vary; a failed goal check is a useful observed quality failure, not a reason to replace the answer with a fixture.
+
+Every enabled run writes `test-results/live-openai-report.json`: case outcomes, UTC times, model version, HTTP status, attempts, token usage, estimated cost, stop reason and completed quality checks (saved engine, coverage, variety and nutrition/budget metrics). It omits credentials, request text and raw responses. Copy the report immediately if preserving multiple runs; the next invocation overwrites it. Record `git rev-parse HEAD` with your evidence. A few live checks are a smoke evaluation, not a statistically representative accuracy benchmark.
+
+Spending estimates use the reviewed rates in [the cost guard](live_tests/cost_guard.py), conservative input reservations and a 2,000-token output cap per request. The guard is not an OpenAI billing/account-wide limit; timeouts may still incur charges. Review rates before use. These tests are not part of ordinary CI and skip without `--run-live`. A skipped test is not a live success. The offline harness checks in `tests/test_live_quality_contract.py` and `tests/test_live_cost_guard.py` verify the assertions and spending controls; they do not contact a provider or count as live evidence.
 
 For a read-only Kroger smoke test, first connect a test shopper account and set `LIVE_KROGER_USER_EMAIL` (and optionally `LIVE_KROGER_ZIP`) in `.env`:
 

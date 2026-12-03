@@ -28,6 +28,7 @@ class CallBudget:
     output_limit: int = 2000
     reserved_usd: Decimal = field(default=Decimal(0), init=False)
     calls: list = field(default_factory=list, init=False)
+    quality_checks: list = field(default_factory=list, init=False)
     stop_reason: str = field(default="", init=False)
     started_at: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat(), init=False)
     lock: object = field(default_factory=threading.Lock, init=False, repr=False)
@@ -126,7 +127,7 @@ class CallBudget:
                     max_paid_attempts=self.max_calls, paid_attempts=len(self.calls),
                     conservative_budget_usd=float(self.budget_usd), reserved_usd=float(self.reserved_usd),
                     estimated_usage_usd=sum(c["estimated_usage_usd"] for c in self.calls) if known else None,
-                    stop_reason=self.stop_reason or None, calls=self.calls,
+                    stop_reason=self.stop_reason or None, calls=self.calls, quality_checks=self.quality_checks,
                     caveat="Estimates use published base rates, not an invoice or account-wide spending cap")
 
     def write_report(self, path, outcomes):

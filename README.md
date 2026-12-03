@@ -29,6 +29,18 @@ The local harvest catalog, prices, stock limits and collection sites are sample 
 
 External shopping actions require account setup and explicit confirmation. Kroger handoff adds selected products to a cart; payment and final price/availability checks happen at Kroger. Calendar sync is explicit and one-way. Offline tests do not prove live-provider availability or successful human usability testing.
 
+## Real-model testing
+
+The opt-in OpenAI suite checks real preference extraction, a full nutrition-goal week and a vegetarian/nut-allergy week. It verifies raw model answers before repairs can hide mistakes, then exercises saving and using the generated plan. Ordinary tests remain offline and free.
+
+With your own `OPENAI_API_KEY` in ignored `.env` and development dependencies installed:
+
+```bash
+python -m pytest live_tests --run-live --live-case all --live-max-calls 3 --live-budget-usd 0.05 -q
+```
+
+This permits up to three paid API attempts across the run and writes `test-results/live-openai-report.json`. The price guard uses estimates, not an account-wide billing cap. Live results must be measured with a valid key; collecting or skipping these cases does not prove model quality. See [testing instructions](TESTING.md#live-openai-model-checks-real-requests) for individual cases, limits and interpreting failures.
+
 ## Data and assets
 
 | Record | Purpose |
@@ -59,6 +71,6 @@ Stack: Python/FastAPI, SQLAlchemy/SQLite, Jinja2, Alembic; optional OpenAI/Anthr
 
 ## Development
 
-Use `KS_Work` for the team's shared work. Keep `.env`, API keys and local databases out of commits. Existing `platejoy.db`, integration ownership identifiers and some internal names remain for compatibility; do not rename the database during an upgrade.
+Use `KS_Work` for the team's shared work and `Final_Demo` for the presentation/deployment snapshot. Keep `.env`, API keys and local databases out of commits. Existing `platejoy.db`, integration ownership identifiers and some internal names remain for compatibility; do not rename the database during an upgrade.
 
 The three maintained guides are this overview, [STARTUP.md](STARTUP.md), and [TESTING.md](TESTING.md). Superseded update notes and research readmes remain recoverable through Git history. Dated evidence under `docs/evidence/` describes past runs, not the current suite's result.
