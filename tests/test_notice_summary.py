@@ -1,0 +1,76 @@
+from types import SimpleNamespace
+import pytest
+from app.services.notice_summary import summarize,category
+
+
+def plan(calories=1200,protein=50,**settings):
+    st=dict(goal='protein_calorie',calorie_target=2000,protein_target=100,restrictions=[],excluded=[])
+    st.update(settings)
+    return SimpleNamespace(settings=st,budget=100,days=[],meals=[SimpleNamespace(day=i,calories=calories,protein=protein) for i in range(7)],warnings=[f'{d} has 1200 calories; the target is 2000.' for d in ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']]+[f'{d} has 50g protein; your target is at least 100g/day.' for d in ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']])
+
+
+def test_fourteen_warnings_become_one_topic_and_seven_rows():
+    p=plan();before=list(p.warnings);result=summarize(p)
+    assert len(result['groups'])==1 and result['groups'][0]['count']==14
+    assert result['groups'][0]['days']==7
+    assert len(result['rows'])==7 and result['review_days']==7
+    assert result['rows'][0]['calorie_gap']==-800
+    assert result['rows'][0]['protein_gap']==-50
+    assert p.warnings==before
+
+
+def test_tolerances_match_existing_validator_boundaries():
+    result=summarize(plan(calories=1400,protein=100))
+    assert not any(row['calorie_review'] or row['protein_review'] for row in result['rows'])
+    assert result['average_review'] # Weekly +/-10% still matters.
+
+
+def test_outside_meals_never_become_full_day_passes():
+    result=summarize(plan(external_slots=[{'day':0,'slot':'lunch'}]))
+    assert result['partial'] and not result['average_review']
+    assert result['review_days']==0
+    assert not any(row['protein_review'] for row in result['rows'])
+
+
+def test_no_goals_and_no_meals_are_supported():
+    p=plan(goal='none',calorie_target=None,protein_target=None);p.meals=[]
+    result=summarize(p)
+    assert result['rows']==[] and result['average_calories'] is None
+    assert result['calorie_target'] is None and result['protein_target'] is None
+
+@pytest.mark.parametrize('message,expected',[
+    ('Soy protein violates nut allergy','diet'),
+    ('Wednesday has 1300 calories','nutrition'),
+    ('Checkout exceeds budget','budget'),
+    ('Dinner variety has repeated recipes','variety'),
+    ('Monday needs 90 cooking minutes','schedule'),
+    ('Unrecognized preference remains unresolved','other')])
+def test_categories_do_not_hide_safety_as_nutrition(message,expected):
+    assert category(message)==expected
+
+
+def test_ten_shares_are_tagged_priced_and_filtered():
+    from app.services.harvest_demo import BUNDLES,catalog
+    from app.services.nutrition import calculate
+    from app.services.pricing import plan_checkout
+    from app.services.diet import meal_violations
+    assert len(BUNDLES)==10 and len({b['id'] for b in BUNDLES})==10
+    assert {b['art_x'] for b in BUNDLES}=={0,354.8,709.6,1064.4,1419.2}
+    for bundle in BUNDLES:
+        assert calculate(bundle['contents'])[0]>0
+        assert plan_checkout([{'ingredients':bundle['contents'],'name':bundle['name']}],[],{})[0]>0
+    vegan={b['id']:b for b in catalog(['vegan'])}
+    assert not vegan['eggs']['eligible'] and not vegan['chicken']['eligible']
+    assert vegan['tempeh']['eligible'] and vegan['beans']['eligible']
+    assert all(not meal_violations(r,['vegan']) for r in vegan['tempeh']['recipes'])
+
+def test_rendered_plan_has_one_daily_overview_and_full_messages(client):
+    from tests.test_verification_status import generate
+    from html.parser import HTMLParser
+    html=generate(client,goal='protein_calorie',calorie_target='4500',protein_target='200')
+    assert html.count('id="daily-nutrition"')==1
+    assert 'Original nutrition messages' in html
+    assert 'Original check messages' in html
+    assert 'Protein goal' in html and 'Calorie goal' in html
+    assert 'Wednesday' in html and 'Daily totals and differences are shown above.' in html
+    assert 'Planned meal totals and signed differences' in html
