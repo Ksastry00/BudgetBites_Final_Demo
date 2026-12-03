@@ -39,3 +39,23 @@ def summarize(plan):
         average_calories=round(avgcal) if avgcal is not None else None,average_protein=round(avgpro,1) if avgpro is not None else None,
         review_days=sum(r['calorie_review'] or r['protein_review'] for r in rows),
         average_review=bool(not partial and ((cal and avgcal is not None and abs(avgcal-cal)>cal*WEEKLY_CAL_TOLERANCE) or (pro and avgpro is not None and avgpro<pro))))
+
+
+def presentation(plan,verification,nutrition):
+    """Separate successful plan tradeoffs from safety issues and missing evidence."""
+    if verification.get('label')=='Previous preferences':
+        return dict(tone='neutral',label='Previous preferences',title='Saved preferences have changed',description='Generate a new plan to apply them.',topics=[])
+    critical=[c for c in verification['checks'] if c['label'] in {'Meal coverage','Diet and kitchen rules'} and c['status']=='Needs review']
+    missing=[c for c in verification['checks'] if c['status']=='Not recorded']
+    names={'Meal coverage':'Meal coverage','Budget estimate':'Shopping budget','Diet and kitchen rules':'Dietary checks','Cooking schedule':'Cooking schedule','Nutrition goal':'Nutrition coverage' if nutrition['partial'] else 'Nutrition targets','Meal variety':'Recipe variety','Extra notes':'Preferences'}
+    topics=list(dict.fromkeys(names.get(c['label'],c['label']) for c in verification['checks'] if c['status']=='Needs review'))
+    for g in nutrition['groups']:
+        name={'nutrition':names['Nutrition goal'],'schedule':'Cooking schedule','budget':'Shopping budget','variety':'Recipe variety','diet':'Dietary checks','other':'Preferences'}[g['key']]
+        if name not in topics:topics.append(name)
+    if critical or any(g['key']=='diet' for g in nutrition['groups']):
+        return dict(tone='attention',label='Review required',title='Check this plan before using it',description='Dietary or meal-coverage checks need attention.',topics=topics)
+    if missing:
+        return dict(tone='attention',label='Checks incomplete',title='Some saved checks are unavailable',description='Review the missing check data before relying on this plan.',topics=topics)
+    if topics:
+        return dict(tone='neutral',label='Plan notes',title='Your week is ready',description='Plan notes: '+', '.join(topics)+'.',topics=topics)
+    return dict(tone='success',label='Checks passed',title='Your week is ready',description='Recorded checks passed for this plan.',topics=[])

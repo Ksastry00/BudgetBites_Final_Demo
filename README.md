@@ -8,7 +8,7 @@ Meal planning for UVA students: plan a varied week around your budget, nutrition
 
 - Guided preferences with simultaneous calorie/protein goals and kitchen/schedule settings.
 - Weekly calendar, recipe details, pins, swaps, regeneration and private history.
-- Ingredient-tag screening, budget/nutrition checks and clear daily goal differences.
+- Ingredient-tag screening, budget/nutrition checks and clear daily goal differences. Routine tradeoffs appear as plan notes; genuine failures, dietary conflicts and missing checks remain distinct.
 - Pantry-aware grocery lists, package-cost estimates, cooking check-ins and ratings.
 - Ten harvest-share options with local product photos, account-based group counts, orders, pickup codes, fulfillment, cancellation and explicit pantry receipt.
 - Optional Google Calendar sync, calendar-file export and Kroger product/cart handoff. Instacart list links require separate developer access.
