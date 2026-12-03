@@ -10,7 +10,7 @@ from dotenv import dotenv_values
 from live_tests.cost_guard import CallBudget
 
 ROOT = Path(__file__).resolve().parents[1]
-CASES = {"smoke": "test_live_credentials_and_json", "week": "test_live_weekly_workflow",
+CASES = {"smoke": "test_live_preferences_and_json", "week": "test_live_weekly_workflow",
          "restricted": "test_live_vegetarian_plan"}
 
 
@@ -20,6 +20,7 @@ def pytest_addoption(parser):
     group.addoption("--live-case", choices=[*CASES, "all"], default="smoke")
     group.addoption("--live-max-calls", type=int, default=2)
     group.addoption("--live-budget-usd", default="0.05")
+    group.addoption("--live-model", default="gpt-4o-mini", help="Priced model for these tests, independent of the app's default model")
 
 
 def pytest_configure(config):
@@ -58,8 +59,7 @@ def pytest_runtest_makereport(item, call):
 def live_budget(pytestconfig):
     if not pytestconfig.getoption("--run-live"):
         pytest.skip("Paid tests require explicit --run-live")
-    values = dotenv_values(ROOT / ".env")
-    model = (values.get("OPENAI_MODEL") or os.getenv("OPENAI_MODEL") or "gpt-4o-mini").strip()
+    model = pytestconfig.getoption("--live-model").strip()
     try:
         budget = CallBudget(model, max_calls=pytestconfig.getoption("--live-max-calls"),
                             budget_usd=Decimal(pytestconfig.getoption("--live-budget-usd")))
@@ -77,9 +77,9 @@ def live_budget(pytestconfig):
 @pytest.fixture
 def real_app(tmp_path, monkeypatch, live_budget):
     if len(live_budget.calls) >= live_budget.max_calls:
-        pytest.skip("Shared paid-call cap already consumed; run this scenario separately")
+        pytest.fail("Shared paid-call cap already consumed; run this scenario separately. Not a live pass.", pytrace=False)
     values = dotenv_values(ROOT / ".env")
-    key = (values.get("OPENAI_API_KEY") or os.getenv("OPENAI_API_KEY") or "").strip()
+    key = (os.getenv("OPENAI_API_KEY") or values.get("OPENAI_API_KEY") or "").strip()
     if not key:
         pytest.fail("Set OPENAI_API_KEY in the repository .env before running live tests", pytrace=False)
     for name in ("OPENAI_BASE_URL", "OPENAI_ORG_ID", "OPENAI_PROJECT_ID", "ANTHROPIC_API_KEY", "INSTACART_API_KEY", "SMTP_HOST"):
@@ -88,6 +88,7 @@ def real_app(tmp_path, monkeypatch, live_budget):
     monkeypatch.setenv("ANTHROPIC_API_KEY", "")
     monkeypatch.setenv("OPENAI_MODEL", live_budget.model)
     monkeypatch.setenv("APP_ENV", "development")
+    monkeypatch.setenv("BEST_EFFORT_PLANNING", "1")
     monkeypatch.setenv("SECRET_KEY", "isolated-paid-test-session-secret-never-for-production")
     monkeypatch.setenv("RATE_LIMIT_ENABLED", "0")
     monkeypatch.setenv("TIMEZONE", "America/New_York")
@@ -110,6 +111,18 @@ def real_app(tmp_path, monkeypatch, live_budget):
     from sqlalchemy.orm import sessionmaker
     from app import db as database
     from app.main import create_app
+    from app.services.llm import OpenAILLM
+    exchanges = []
+    ask = OpenAILLM._ask
+
+    def observed_ask(client, system, user, max_tokens):
+        # Observe the application's real call, without supplying/replacing an answer.
+        import copy
+        result = ask(client, system, user, max_tokens)
+        exchanges.append(dict(request=user, response=copy.deepcopy(result)))
+        return result
+
+    monkeypatch.setattr(OpenAILLM, "_ask", observed_ask)
     engine = database.make_engine(os.environ["DATABASE_URL"])
     sessions = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)
     monkeypatch.setattr(database, "engine", engine)
@@ -118,6 +131,6 @@ def real_app(tmp_path, monkeypatch, live_budget):
     assert not app.dependency_overrides
     try:
         with TestClient(app, follow_redirects=False) as web:
-            yield SimpleNamespace(web=web, sessions=sessions, budget=live_budget)
+            yield SimpleNamespace(web=web, sessions=sessions, budget=live_budget, exchanges=exchanges)
     finally:
         engine.dispose()
