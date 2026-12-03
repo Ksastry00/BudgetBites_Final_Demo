@@ -359,6 +359,41 @@ class AnthropicLLM:
             return FakeLLM().interpret_preferences(text)
 
 
+def _openai_response_format(user: str):
+    """Constrain planning picks to the server's exact names for each meal slot.
+
+    Preferences retain JSON mode. Schema constraints supplement, rather than
+    replace, the server's coverage, diet, price and nutrition checks.
+    """
+    try:
+        payload = json.loads(user)
+    except (ValueError, TypeError):
+        return {"type": "json_object"}
+    if not isinstance(payload, dict) or not all(
+            key in payload for key in ("approved_names_by_slot", "required_slots", "approved_recipes", "context")):
+        return {"type": "json_object"}
+    branches = []
+    for slot in SLOTS:
+        days = sorted({row["day"] for row in payload["required_slots"] if row["slot"] == slot})
+        if not days:
+            continue
+        names = payload["approved_names_by_slot"].get(slot, [])
+        if not names:
+            raise ValueError("No approved recipe choices for a required meal slot")
+        branches.append({"type": "object", "properties": {
+            "day": {"type": "integer", "enum": days},
+            "slot": {"type": "string", "enum": [slot]},
+            "name": {"type": "string", "enum": list(dict.fromkeys(names))}},
+            "required": ["day", "slot", "name"], "additionalProperties": False})
+    if not branches:
+        raise ValueError("No required meal slots for a planning request")
+    return {"type": "json_schema", "json_schema": {
+        "name": "approved_meal_choices", "strict": True, "schema": {
+            "type": "object", "properties": {"meals": {
+                "type": "array", "items": {"anyOf": branches}}},
+            "required": ["meals"], "additionalProperties": False}}}
+
+
 class OpenAILLM(AnthropicLLM):
     """Same prompts and parsing as AnthropicLLM, served by the OpenAI chat API."""
 
@@ -374,7 +409,7 @@ class OpenAILLM(AnthropicLLM):
     def _ask(self, system: str, user: str, max_tokens: int):
         started = time.perf_counter()
         resp = self.client.chat.completions.create(
-            model=self.model, max_tokens=max_tokens, response_format={"type": "json_object"},
+            model=self.model, max_tokens=max_tokens, response_format=_openai_response_format(user),
             messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
         )
         usage = getattr(resp, "usage", None)
